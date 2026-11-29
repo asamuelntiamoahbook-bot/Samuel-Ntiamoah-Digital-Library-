@@ -149,9 +149,13 @@
         },
         {
           kicker: "Chapter one",
-          title: "The Meaning of Relationship",
-          subtitle: "Feelings, awareness and reality",
-          summary: "The opening chapter explores relationship as more than a bond. It examines feelings as the seed of connection, awareness as the bridge between feeling and reality, and reality as the visible expression of relationship."
+          title: "Understanding Connection",
+          subtitle: "The Meaning of Relationship",
+          paragraphs: [
+            "I have long believed that relating with others—and allowing others to relate with you—is not merely a social activity, but a fundamental necessity of life. Relationships are the silent oxygen of existence. They are the invisible threads that bind humanity together, the quiet forces that guide, nurture, and give life its depth and color. Though entering a relationship is a choice, it is one worthy of reverence, for relationships possess the power to sustain you when everything else is stripped away.",
+            "In life, you may lose wealth, position, recognition, or even the comfort of certainty, yet the presence of genuine relationships ensures that you are never truly alone. The right connections carry a mysterious strength: they hold you when everything collapses, lift you when life grows unbearably heavy, and remind you of who you are when the world attempts to erase you. Relationships are not mere additions to life; they are the foundation upon which life flourishes."
+          ],
+          isExcerpt: true
         },
         {
           kicker: "Chapter two",
@@ -254,7 +258,9 @@
           });
           const note = document.createElement("div");
           note.className = "lockedNote";
-          note.textContent = "You are reading a short opening excerpt from the published introduction. The remaining manuscript is not included in this public preview.";
+          note.textContent = section.kicker === "Opening preview"
+            ? "You are reading a short excerpt from the published introduction. The full manuscript is not included in this public preview."
+            : "You are reading a short sample from Chapter One. The remaining chapter and full manuscript are not included in this public preview.";
           readingText.appendChild(note);
         } else {
           const p = document.createElement("p");
