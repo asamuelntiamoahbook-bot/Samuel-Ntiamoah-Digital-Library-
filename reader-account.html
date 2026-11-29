@@ -23,6 +23,7 @@
     .secondary{border:1px solid var(--line);background:#ffffff08;color:var(--ink);border-radius:10px;padding:10px 13px;cursor:pointer;font:600 12px "DM Sans",Arial,sans-serif}
     .form{display:none}.form.active{display:block}.message{min-height:22px;margin:11px 0 0;color:var(--gold);font-size:11px}.security{margin-top:17px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.6}
     .session{display:none}.session.show{display:block}.sessionBox{padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff07;margin:14px 0}.sessionBox strong{display:block;overflow-wrap:anywhere}.accessNote{font-size:11px;color:var(--muted)}
+    .shelf{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.shelf h3{font:600 20px "Playfair Display",Georgia,serif;margin:0 0 5px}.shelfIntro{font-size:11px;color:var(--muted);margin:0 0 13px}.ownedBooks{display:grid;gap:9px}.ownedBook{padding:13px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}.ownedBookTop{display:flex;justify-content:space-between;gap:9px;align-items:start}.ownedBook strong{font-size:12px}.ownedBook small{display:block;margin-top:4px;color:var(--muted);font-size:10px}.statusPill{white-space:nowrap;border-radius:20px;padding:4px 7px;background:#e8c99519;color:var(--gold);font-size:9px;font-weight:700}.ownedBook a{display:inline-block;margin-top:9px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:10px;font-weight:700}.shelfMessage{font-size:11px;color:var(--muted);margin:9px 0}.shelfTools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
     .setup{display:none;margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--gold);border-radius:8px;background:#e8c99512;color:#e6dcc8;font-size:11px;line-height:1.6}.setup.show{display:block}
     footer{text-align:center;color:var(--muted);font-size:10px;padding:20px}
     @media(max-width:800px){.shell{grid-template-columns:1fr;max-width:520px;margin-top:25px}.intro{text-align:center}.intro p{margin-inline:auto}.benefits{text-align:left}.panel{order:2}}
@@ -70,7 +71,12 @@
       <div class="session" id="sessionPanel">
         <div class="eyebrow">Signed in</div><h2>Welcome to your reading room.</h2>
         <div class="sessionBox"><strong id="sessionEmail"></strong><span class="accessNote">Reader account connected.</span></div>
-        <p class="accessNote">Your bookshelf will show books assigned to this account when the entitlement system is enabled. Signing in alone does not unlock a book.</p>
+        <p class="accessNote">Only books assigned to this account appear below. Signing in alone does not unlock a book.</p>
+        <section class="shelf" aria-label="My books">
+          <div class="shelfTools"><div><h3>My Books</h3><p class="shelfIntro">Books currently assigned to this reader account.</p></div><button class="secondary" id="refreshBooksBtn" type="button">Refresh</button></div>
+          <div class="ownedBooks" id="ownedBooks"><p class="shelfMessage">Checking your book access…</p></div>
+          <p class="shelfMessage" id="shelfMessage" aria-live="polite"></p>
+        </section>
         <a class="primary" style="display:block;text-align:center;text-decoration:none" href="reading-room.html">Explore the reading room</a>
         <button class="secondary" id="signOutBtn" type="button" style="width:100%;margin-top:10px">Sign out</button>
         <div class="message" id="sessionMessage" aria-live="polite"></div>
@@ -107,14 +113,109 @@
     byId("loginTab").addEventListener("click", () => switchTab("login"));
     byId("signupTab").addEventListener("click", () => switchTab("signup"));
 
+    const bookInfo = {
+      "power-of-human-attraction": { title: "The Power of Human Attraction", reader: "reader.html", chapterLabels: {
+        "introduction":"Introduction","chapter-01":"Understanding Connection","chapter-02":"The Nature of Relationship",
+        "chapter-03":"Fixed (Stone) — A Nature of Relationship","chapter-04":"Future (Tree) Relationship",
+        "chapter-05":"Relationship Foundation","chapter-06":"Elements of Relationship",
+        "chapter-07":"The Heart of Connection — How to Relate","chapter-08":"Belonging and Bonds",
+        "chapter-09":"Intentional Connection","appendix":"Red Flags — When to Walk Away"
+      }},
+      "the-woman-of-you": { title: "The Woman of You" },
+      "life-in-numbers": { title: "Life in Numbers" },
+      "behind-the-hours-of-darkness": { title: "Behind the Hours of Darkness" },
+      "ant-of-life": { title: "Ant of Life" },
+      "the-mind-of-the-living": { title: "The Mind of the Living" }
+    };
+
+    function addText(parent, tag, className, value) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      el.textContent = value;
+      parent.appendChild(el);
+      return el;
+    }
+
+    async function loadReaderBooks(user) {
+      const container = byId("ownedBooks");
+      const shelfMessage = byId("shelfMessage");
+      container.replaceChildren();
+      addText(container, "p", "shelfMessage", "Checking your book access…");
+      shelfMessage.textContent = "";
+      try {
+        const { data: entitlements, error: entitlementError } = await supabase
+          .from("reader_entitlements")
+          .select("book_id,status,granted_at")
+          .eq("user_id", user.id)
+          .eq("status", "active")
+          .order("granted_at", { ascending: false });
+        if (entitlementError) throw entitlementError;
+
+        const { data: progressRows, error: progressError } = await supabase
+          .from("reader_progress")
+          .select("book_id,chapter_id,section_index,progress_percent,updated_at")
+          .eq("user_id", user.id)
+          .order("updated_at", { ascending: false });
+        if (progressError) throw progressError;
+
+        const progressByBook = new Map((progressRows || []).map(row => [row.book_id, row]));
+        container.replaceChildren();
+
+        if (!entitlements || entitlements.length === 0) {
+          addText(container, "p", "shelfMessage", "No full-book access has been assigned to this account yet. Your public previews remain available in the Reading Room.");
+          return;
+        }
+
+        entitlements.forEach(row => {
+          const book = bookInfo[row.book_id];
+          if (!book) return;
+          const card = document.createElement("article");
+          card.className = "ownedBook";
+          const top = document.createElement("div");
+          top.className = "ownedBookTop";
+          const left = document.createElement("div");
+          addText(left, "strong", "", book.title);
+          const progress = progressByBook.get(row.book_id);
+          if (progress) {
+            const chapter = book.chapterLabels?.[progress.chapter_id] || progress.chapter_id;
+            addText(left, "small", "", "Last position: " + chapter + " · " + Math.round(Number(progress.progress_percent) || 0) + "%");
+          } else {
+            addText(left, "small", "", "Your reading position has not been saved yet.");
+          }
+          top.appendChild(left);
+          addText(top, "span", "statusPill", "ACCESS ACTIVE");
+          card.appendChild(top);
+          if (book.reader) {
+            const link = document.createElement("a");
+            link.href = book.reader;
+            link.textContent = progress ? "Continue reading →" : "Open reader →";
+            card.appendChild(link);
+          } else {
+            addText(card, "small", "", "Your access is recorded. The dedicated full reader for this title is still being prepared.");
+          }
+          container.appendChild(card);
+        });
+
+        if (!container.children.length) {
+          addText(container, "p", "shelfMessage", "Your account has an active entitlement, but its book entry is not yet available in this reader dashboard. Please contact the site administrator.");
+        }
+      } catch (error) {
+        container.replaceChildren();
+        addText(container, "p", "shelfMessage", "The bookshelf could not be loaded. Confirm that the Supabase database migration has been run. " + (error.message || ""));
+      }
+    }
+
     function showSession(user) {
       authPanel.style.display = "none";
       sessionPanel.classList.add("show");
       byId("sessionEmail").textContent = user.email || "Signed-in reader";
+      loadReaderBooks(user);
     }
     function showAuth() {
       authPanel.style.display = "block";
       sessionPanel.classList.remove("show");
+      byId("ownedBooks").replaceChildren();
+      byId("shelfMessage").textContent = "";
     }
 
     if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
@@ -180,6 +281,13 @@
         if (error) throw error;
         message("If an account exists for that address, a password reset email has been sent.");
       } catch (error) { message(error.message || "Unable to start password recovery."); }
+    });
+
+    byId("refreshBooksBtn").addEventListener("click", async () => {
+      if (!supabase) return;
+      const { data: { user }, error } = await supabase.auth.getUser();
+      if (error) { byId("shelfMessage").textContent = error.message; return; }
+      if (user) loadReaderBooks(user);
     });
 
     byId("signOutBtn").addEventListener("click", async () => {
