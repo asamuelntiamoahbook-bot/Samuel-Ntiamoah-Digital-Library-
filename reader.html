@@ -217,6 +217,17 @@
         accessNotice.appendChild(document.createTextNode("."));
       }
 
+      function resetToPublicPreview(message) {
+        fullBookAvailable=false;
+        sections=previewSections;
+        readerSession=null;
+        remoteBookmarks.clear();
+        current=Math.max(0,Math.min(previewSections.length-1,Number(safeGet(progressKey,"0"))||0));
+        buildChapterList();
+        render();
+        if(message) showSignInNotice(message);
+      }
+
       function buildChapterList() {
         list.replaceChildren();
         sections.forEach(function (section,index) {
@@ -258,6 +269,9 @@
       }
 
       async function loadFullBookForReader() {
+        // Clear any previously loaded private manuscript before re-checking the session
+        // and entitlement. This also handles access revocation and account switching.
+        resetToPublicPreview();
         if(!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
           showSignInNotice("This preview is available now. The account service has not yet been connected by the site owner.");
           return;
@@ -267,7 +281,7 @@
         if(sessionError) throw sessionError;
         readerSession=session;
         if(!session?.user) {
-          showSignInNotice("Sign in to check whether full-book access has been assigned to your account. The public preview remains available.");
+          resetToPublicPreview("Sign in to check whether full-book access has been assigned to your account. The public preview remains available.");
           return;
         }
 
@@ -279,7 +293,7 @@
           .maybeSingle();
         if(entitlementError) throw entitlementError;
         if(!entitlement) {
-          showSignInNotice("You are signed in, but no active full-book access is assigned to this account yet. The public preview remains available.");
+          resetToPublicPreview("You are signed in, but no active full-book access is assigned to this account yet. The public preview remains available.");
           return;
         }
 
@@ -426,9 +440,26 @@
       buildChapterList();
       render();
       loadFullBookForReader().then(function(){buildChapterList();render();}).catch(function(error){
-        showSignInNotice("The reader could not complete the access check. The public preview remains available. Please ask the site administrator to check the database and private manuscript upload.");
+        resetToPublicPreview("The reader could not complete the access check. The public preview remains available. Please ask the site administrator to check the database and private manuscript upload.");
         status.textContent="Access check error: "+(error.message||"Please try again later.");
       });
+
+      // Clear private book content immediately after sign-out, and re-check access
+      // after a new session is established. Defer requests outside the auth callback.
+      if(supabase) {
+        supabase.auth.onAuthStateChange(function(event, session) {
+          if(event==="SIGNED_OUT") {
+            resetToPublicPreview("You have signed out. Only the public preview is available.");
+          } else if(event==="SIGNED_IN" || event==="TOKEN_REFRESHED") {
+            setTimeout(function(){
+              loadFullBookForReader().then(function(){buildChapterList();render();}).catch(function(error){
+                resetToPublicPreview("The reader could not verify access. Only the public preview is available.");
+                status.textContent="Access check error: "+(error.message||"Please try again later.");
+              });
+            },0);
+          }
+        });
+      }
 
       // If the user signs in while this page remains open, refresh the access check.
       window.addEventListener("focus",function(){
