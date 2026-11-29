@@ -63,7 +63,7 @@
 
     <section class="band wrap" id="saved"><div class="continuePanel"><div><span class="continueLabel">Your personal shelf</span><h3>Keep your next read close.</h3><p id="savedMessage">Save a title with the star on any book card. Your saved list stays on this device.</p></div><a class="btn btnSecondary" href="#library">Browse books →</a></div></section>
 
-    <section class="section wrap" id="author"><div class="about"><div class="portrait"><div class="portraitFallback" aria-hidden="true">SN</div><img src="assets/samuel-ntiamoah.jpg" alt="Portrait of author Samuel Ntiamoah" loading="lazy"></div><div><span class="eyebrow">The author behind the words</span><h2>Samuel Ntiamoah</h2><p>Samuel Ntiamoah is an author and entrepreneur based in Accra, Ghana. His writing explores human connection, identity, personal development and the meaning found in everyday experiences. Through reflective ideas and practical metaphors, he invites readers to think deeply about the lives they are building and the people they are becoming.</p><p class="signature">A Samuel Ntiamoah Book</p><div class="heroActions"><a class="btn btnPrimary" href="#author">Read the author profile ↗</a></div></div></div></section>
+    <section class="section wrap" id="author"><div class="about"><div class="portrait"><div class="portraitFallback" aria-hidden="true">SN</div><img src="https://raw.githubusercontent.com/asamuelntiamoahbook-bot/Samuel-Ntiamoah-Digital-Library-/main/assets/samuel-ntiamoah.jpg" alt="Portrait of author Samuel Ntiamoah" loading="lazy"></div><div><span class="eyebrow">The author behind the words</span><h2>Samuel Ntiamoah</h2><p>Samuel Ntiamoah is an author and entrepreneur based in Accra, Ghana. His writing explores human connection, identity, personal development and the meaning found in everyday experiences. Through reflective ideas and practical metaphors, he invites readers to think deeply about the lives they are building and the people they are becoming.</p><p class="signature">A Samuel Ntiamoah Book</p><div class="heroActions"><a class="btn btnPrimary" href="#author">Read the author profile ↗</a></div></div></div></section>
   </main>
 
   <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
@@ -84,7 +84,7 @@
       'use strict';
       const cards = [...document.querySelectorAll('.bookCard')];
       const search = document.getElementById('searchInput');
-      const chips = [...document.querySelectorAll('[data-category]')];
+      const chips = [...document.querySelectorAll('#categoryChips [data-category]')];
       const empty = document.getElementById('emptyState');
       const result = document.getElementById('resultCount');
       const savedMsg = document.getElementById('savedMessage');
