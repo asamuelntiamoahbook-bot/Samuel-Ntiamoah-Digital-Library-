@@ -72,8 +72,8 @@
       <span class="eyebrow" id="detailCategory">Book preview</span>
       <h3 id="detailTitle">Book title</h3>
       <p id="detailDescription"></p>
-      <p class="statusNote">This is a catalogue preview. The full online reader, secure reader accounts and paid access are not active yet.</p>
-      <div class="modalActions"><button class="btn btnPrimary" id="detailOkay">Continue exploring</button></div>
+      <p class="statusNote">Open the book page to explore its introduction and available reader preview. Secure full-book access and reader accounts are still being prepared.</p>
+      <div class="modalActions"><a class="btn btnPrimary" id="detailOpenBook" href="power-of-human-attraction.html">Open book page →</a><button class="btn btnSecondary" id="detailOkay">Continue exploring</button></div>
     </div>
   </div>
 
@@ -120,6 +120,15 @@
         setSaved(saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]); updateSaved();
       }));
       const detailModal = document.getElementById('detailModal');
+      const detailOpenBook = document.getElementById('detailOpenBook');
+      const detailPages = {
+        'power-of-human-attraction': 'power-of-human-attraction.html',
+        'the-woman-of-you': 'the-woman-of-you.html',
+        'life-in-numbers': 'life-in-numbers.html',
+        'behind-the-hours-of-darkness': 'behind-the-hours-of-darkness.html',
+        'ant-of-life': 'ant-of-life.html',
+        'the-mind-of-the-living': 'the-mind-of-the-living.html'
+      };
       const closeDetails = () => { detailModal.classList.remove('open'); detailModal.setAttribute('aria-hidden','true'); };
       document.querySelectorAll('a[href^="#book-"]').forEach(link => link.addEventListener('click', event => {
         const id = link.getAttribute('href').slice(6);
@@ -129,6 +138,7 @@
         document.getElementById('detailTitle').textContent = card.querySelector('.bookTitle').textContent;
         document.getElementById('detailCategory').textContent = card.querySelector('.bookCategory').textContent;
         document.getElementById('detailDescription').textContent = card.querySelector('.bookDesc').textContent;
+        detailOpenBook.href = detailPages[id] || 'reading-room.html';
         detailModal.classList.add('open'); detailModal.setAttribute('aria-hidden','false');
         document.getElementById('detailClose').focus();
       }));
