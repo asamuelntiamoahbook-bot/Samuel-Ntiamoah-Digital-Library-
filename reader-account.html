@@ -137,6 +137,7 @@
     }
 
     async function loadReaderBooks(user) {
+      const requestId = ++bookshelfRequest;
       const container = byId("ownedBooks");
       const shelfMessage = byId("shelfMessage");
       container.replaceChildren();
@@ -158,6 +159,7 @@
           .order("updated_at", { ascending: false });
         if (progressError) throw progressError;
 
+        if (requestId !== bookshelfRequest || displayedUserId !== user.id) return;
         const progressByBook = new Map((progressRows || []).map(row => [row.book_id, row]));
         container.replaceChildren();
 
@@ -200,18 +202,27 @@
           addText(container, "p", "shelfMessage", "Your account has an active entitlement, but its book entry is not yet available in this reader dashboard. Please contact the site administrator.");
         }
       } catch (error) {
+        if (requestId !== bookshelfRequest || displayedUserId !== user.id) return;
         container.replaceChildren();
         addText(container, "p", "shelfMessage", "The bookshelf could not be loaded. Confirm that the Supabase database migration has been run. " + (error.message || ""));
       }
     }
 
+    let displayedUserId = null;
+    let bookshelfRequest = 0;
+
     function showSession(user) {
+      // Ignore duplicate INITIAL_SESSION notifications for the same reader.
+      const sameUser = displayedUserId === user.id;
+      displayedUserId = user.id;
       authPanel.style.display = "none";
       sessionPanel.classList.add("show");
       byId("sessionEmail").textContent = user.email || "Signed-in reader";
-      loadReaderBooks(user);
+      if (!sameUser) loadReaderBooks(user);
     }
     function showAuth() {
+      displayedUserId = null;
+      bookshelfRequest++;
       authPanel.style.display = "block";
       sessionPanel.classList.remove("show");
       byId("ownedBooks").replaceChildren();
