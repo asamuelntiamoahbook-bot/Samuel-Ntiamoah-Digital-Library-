@@ -101,7 +101,7 @@
         <div class="readingMeta"><span id="progressLabel">Preview 1 of 11</span><div class="progressTrack"><div class="progressFill" id="progressFill"></div></div></div>
       </div>
 
-      <div class="notice"><strong>Preview edition:</strong> This page contains an opening excerpt and a guide to the chapter structure. It does not expose the complete manuscript or collect payment. Full reader accounts, protected chapters and verified paid access are not active yet. Please do not send money through this preview.</div>
+      <div class="notice" id="accessNotice" aria-live="polite"><strong>Preview edition:</strong> This page shows selected extracts and chapter guides. Sign in to check whether full-book access has been assigned to your reader account. The full manuscript remains in private storage and is only loaded after the access check succeeds. This page does not collect payments.</div>
 
       <div class="toolbar" aria-label="Reading tools">
         <button class="toolBtn" id="smallerText" type="button" aria-label="Decrease text size">A−</button>
@@ -128,20 +128,23 @@
     </section>
   </main>
 
-  <script>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./assets/js/supabase-config.js";
+
     (function () {
       "use strict";
+
       const bookId = "power-of-human-attraction";
       const progressKey = "sn-reader-progress-" + bookId;
       const bookmarkKey = "sn-reader-bookmark-" + bookId;
       const fontKey = "sn-reader-font-" + bookId;
       const themeKey = "sn-reader-theme-" + bookId;
 
-      const sections = [
+      const previewSections = [
         {
-          kicker: "Opening preview",
-          title: "The Faces of Human Connection",
-          subtitle: "Introduction",
+          id: "introduction", kicker: "Opening preview",
+          title: "The Faces of Human Connection", subtitle: "Introduction",
           paragraphs: [
             "Human connection is among the most transformative forces on earth. It has the power to heal wounds, lighten burdens, and shape the course of our lives. Relationships lie at the heart of human experience, influencing who we become from our first breath to our final moment. Yet many underestimate the profound role relationships play in personal growth. They reveal not only who we are, but who we are capable of becoming. Even in solitude, no life exists in isolation.",
             "Despite their significance, relationships are often misunderstood. Many pursue success, recognition, or achievement, believing these will satisfy the deepest longings of the heart. They do not. Without love, companionship, and meaningful connection, even the greatest accomplishments eventually ring hollow."
@@ -149,70 +152,34 @@
           isExcerpt: true
         },
         {
-          kicker: "Chapter one",
-          title: "Understanding Connection",
-          subtitle: "The Meaning of Relationship",
+          id: "chapter-01", kicker: "Chapter one",
+          title: "Understanding Connection", subtitle: "The Meaning of Relationship",
           paragraphs: [
             "I have long believed that relating with others—and allowing others to relate with you—is not merely a social activity, but a fundamental necessity of life. Relationships are the silent oxygen of existence. They are the invisible threads that bind humanity together, the quiet forces that guide, nurture, and give life its depth and color. Though entering a relationship is a choice, it is one worthy of reverence, for relationships possess the power to sustain you when everything else is stripped away.",
             "In life, you may lose wealth, position, recognition, or even the comfort of certainty, yet the presence of genuine relationships ensures that you are never truly alone. The right connections carry a mysterious strength: they hold you when everything collapses, lift you when life grows unbearably heavy, and remind you of who you are when the world attempts to erase you. Relationships are not mere additions to life; they are the foundation upon which life flourishes."
           ],
           isExcerpt: true
         },
-        {
-          kicker: "Chapter two",
-          title: "The Nature of Relationship",
-          subtitle: "The seasons and patterns of connection",
-          summary: "This chapter introduces the changing nature of relationships and the ways people invest in, share and sustain their connections. It begins the book's exploration of flower, stone and tree identities."
-        },
-        {
-          kicker: "Chapter three",
-          title: "The Fixed (Stone) Relationship",
-          subtitle: "A nature of relationship",
-          summary: "The stone identity considers relationships that can endure silence, distance and time. It reflects on the comfort of continuity and the difference between a bond that lasts and one that continues to grow."
-        },
-        {
-          kicker: "Chapter four",
-          title: "The Tree Figure",
-          subtitle: "Growth, process and the future",
-          summary: "The tree figure extends the book's relationship metaphor into growth and process, inviting reflection on what is nurtured over time and what a relationship may become."
-        },
-        {
-          kicker: "Chapter five",
-          title: "What, Then, Is Love?",
-          subtitle: "The A.C.C.T. of love",
-          summary: "This chapter explores acceptance, communication, care and trust as practical foundations for meaningful relationships."
-        },
-        {
-          kicker: "Chapter six",
-          title: "Elements of Relationship",
-          subtitle: "Interaction, interconnection, interdependence and mutual dealings",
-          summary: "The chapter identifies four elements that give relationships depth and recognition: interaction, interconnection, interdependence and mutual dealings."
-        },
-        {
-          kicker: "Chapter seven",
-          title: "The Heart of Connection — How to Relate",
-          subtitle: "Knowing yourself and understanding others",
-          summary: "This chapter considers self-knowledge, vulnerability, balance, emotional understanding and the everyday practices that help people relate well."
-        },
-        {
-          kicker: "Chapter eight",
-          title: "Types of Relationships",
-          subtitle: "Family, acquaintanceship and friendship",
-          summary: "The chapter moves through different forms of human connection, beginning with family and exploring how people form and develop friendships and other bonds."
-        },
-        {
-          kicker: "Chapter nine",
-          title: "Friendship, Inner Circles and Finding Love",
-          subtitle: "Choosing and nurturing meaningful connections",
-          summary: "The final chapter explores making friends, deciding whom to welcome into an inner circle, recognising trustworthiness and thinking intentionally about future partnership."
-        },
-        {
-          kicker: "Appendix",
-          title: "Red Flags — When to Walk Away",
-          subtitle: "A closing guide",
-          summary: "The published contents include an appendix on recognising warning signs and knowing when a relationship may need to be left behind."
-        }
+        {id:"chapter-02",kicker:"Chapter two",title:"The Nature of Relationship",subtitle:"The seasons and patterns of connection",summary:"This chapter introduces the changing nature of relationships and the ways people invest in, share and sustain their connections. It explores flower, stone and tree identities."},
+        {id:"chapter-03",kicker:"Chapter three",title:"Fixed (Stone) — A Nature of Relationship",subtitle:"Endurance, consistency and the limits of a fixed bond",summary:"The stone identity considers relationships that can endure silence, distance and time. It reflects on the comfort of continuity and the difference between a bond that lasts and one that continues to grow."},
+        {id:"chapter-04",kicker:"Chapter four",title:"Future (Tree) Relationship",subtitle:"Growth, process and the future",summary:"The tree figure develops the book's relationship metaphor through growth and process, inviting reflection on what is nurtured over time and what a relationship may become."},
+        {id:"chapter-05",kicker:"Chapter five",title:"Relationship Foundation",subtitle:"What, then, is love?",summary:"This chapter explores love as a foundation for relationships and introduces acceptance, communication, care and trust as practical elements of meaningful connection."},
+        {id:"chapter-06",kicker:"Chapter six",title:"Elements of Relationship",subtitle:"Interaction, interconnection, interdependence and mutual dealings",summary:"The chapter identifies four elements that give relationships depth and recognition: interaction, interconnection, interdependence and mutual dealings."},
+        {id:"chapter-07",kicker:"Chapter seven",title:"The Heart of Connection — How to Relate",subtitle:"Understanding and relating with others",summary:"This chapter considers self-knowledge, vulnerability, balance, emotional understanding and everyday practices that help people relate well."},
+        {id:"chapter-08",kicker:"Chapter eight",title:"Belonging and Bonds — Understanding the Types of Relationships",subtitle:"Family, acquaintanceship and friendship",summary:"This chapter explores different forms of human connection, beginning with family and moving through acquaintanceship and friendship."},
+        {id:"chapter-09",kicker:"Chapter nine",title:"The Art of Intentional Connection — From Acquaintance to Intimacy",subtitle:"Friendship, inner circles and finding love",summary:"The final chapter explores making friends, deciding whom to welcome into an inner circle, recognising trustworthiness and thinking intentionally about future partnership."},
+        {id:"appendix",kicker:"Appendix",title:"Red Flags — When to Walk Away",subtitle:"A guide to recognising warning patterns",summary:"The published contents include an appendix on recognising warning signs and knowing when a relationship may need to be left behind."},
+        {id:"about-the-author",kicker:"About the Author",title:"Samuel Ntiamoah",subtitle:"Author biography",summary:"Learn more about the author and his writing."}
       ];
+
+      let sections = previewSections;
+      let current = 0;
+      let bookmarked = localStorage.getItem(bookmarkKey) || "";
+      let remoteBookmarks = new Set();
+      let fullBookAvailable = false;
+      let supabase = null;
+      let readerSession = null;
+      let fontSize = 19;
 
       const list = document.getElementById("chapterList");
       const title = document.getElementById("sectionTitle");
@@ -225,114 +192,254 @@
       const bookmarkBtn = document.getElementById("bookmarkBtn");
       const previousBtn = document.getElementById("previousBtn");
       const nextBtn = document.getElementById("nextBtn");
+      const accessNotice = document.getElementById("accessNotice");
 
-      function readNumber(key, fallback) {
-        try {
-          const value = Number(localStorage.getItem(key));
-          return Number.isFinite(value) ? value : fallback;
-        } catch (_) { return fallback; }
+      function safeGet(key, fallback) {
+        try { const value=localStorage.getItem(key); return value===null?fallback:value; } catch (_) { return fallback; }
       }
-      function storageGet(key, fallback) {
-        try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
-      }
-      function storageSet(key, value) {
+      function safeSet(key, value) {
         try { localStorage.setItem(key, String(value)); } catch (_) {}
       }
+      function showNotice(message) {
+        accessNotice.textContent = message;
+      }
+      function showSignInNotice(message) {
+        accessNotice.replaceChildren();
+        const strong=document.createElement("strong");
+        strong.textContent="Reader access: ";
+        accessNotice.appendChild(strong);
+        accessNotice.appendChild(document.createTextNode(message+" "));
+        const link=document.createElement("a");
+        link.href="reader-account.html";
+        link.textContent="Sign in or create a reader account";
+        link.style.color="#e8c995";
+        accessNotice.appendChild(link);
+        accessNotice.appendChild(document.createTextNode("."));
+      }
 
-      let current = Math.max(0, Math.min(sections.length - 1, readNumber(progressKey, 0)));
-      let bookmark = storageGet(bookmarkKey, "");
-      let fontSize = Math.max(17, Math.min(23, readNumber(fontKey, 19)));
-      document.documentElement.style.setProperty("--read-size", fontSize + "px");
+      function buildChapterList() {
+        list.replaceChildren();
+        sections.forEach(function (section,index) {
+          const button=document.createElement("button");
+          button.type="button";
+          button.className="chapterBtn";
+          button.innerHTML="<small></small>";
+          button.querySelector("small").textContent=section.kicker;
+          button.appendChild(document.createTextNode(section.title));
+          button.addEventListener("click",function () {
+            current=index;
+            render();
+            if(window.innerWidth<=820) document.querySelector(".readerPanel").scrollIntoView({behavior:"smooth",block:"start"});
+          });
+          list.appendChild(button);
+        });
+      }
+
+      async function loadRemoteProgress() {
+        const {data,error}=await supabase
+          .from("reader_progress")
+          .select("section_index")
+          .eq("book_id",bookId)
+          .maybeSingle();
+        if(error) throw error;
+        if(data && Number.isInteger(data.section_index)) {
+          current=Math.max(0,Math.min(sections.length-1,data.section_index));
+          safeSet(progressKey,current);
+        }
+      }
+
+      async function loadRemoteBookmarks() {
+        const {data,error}=await supabase
+          .from("reader_bookmarks")
+          .select("section_index")
+          .eq("book_id",bookId);
+        if(error) throw error;
+        remoteBookmarks=new Set((data||[]).map(row=>Number(row.section_index)).filter(Number.isInteger));
+      }
+
+      async function loadFullBookForReader() {
+        if(!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+          showSignInNotice("This preview is available now. The account service has not yet been connected by the site owner.");
+          return;
+        }
+        supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+        const {data:{session},error:sessionError}=await supabase.auth.getSession();
+        if(sessionError) throw sessionError;
+        readerSession=session;
+        if(!session?.user) {
+          showSignInNotice("Sign in to check whether full-book access has been assigned to your account. The public preview remains available.");
+          return;
+        }
+
+        const {data:entitlement,error:entitlementError}=await supabase
+          .from("reader_entitlements")
+          .select("book_id,status")
+          .eq("book_id",bookId)
+          .eq("status","active")
+          .maybeSingle();
+        if(entitlementError) throw entitlementError;
+        if(!entitlement) {
+          showSignInNotice("You are signed in, but no active full-book access is assigned to this account yet. The public preview remains available.");
+          return;
+        }
+
+        const {data:file,error:fileError}=await supabase
+          .storage.from("private-books")
+          .download(bookId+"/book.json");
+        if(fileError) throw fileError;
+        const book=JSON.parse(await file.text());
+        if(book.bookId!==bookId || !Array.isArray(book.sections) || !book.sections.length) {
+          throw new Error("The private book file has an unexpected format. Please contact the site administrator.");
+        }
+        sections=book.sections;
+        fullBookAvailable=true;
+
+        try {
+          await loadRemoteProgress();
+          await loadRemoteBookmarks();
+        } catch (error) {
+          // Reading itself remains available; report progress-sync issues separately.
+          status.textContent="Full-book access is active. Account progress could not be synchronised: "+(error.message||"Please try again later.");
+        }
+        buildChapterList();
+        showNotice("Full-book access confirmed for this reader account. The complete book has been loaded from private storage. Your reading position and bookmarks can now be saved to your account.");
+      }
+
+      async function saveRemoteProgress() {
+        if(!fullBookAvailable || !readerSession?.user || !supabase) return;
+        const row={
+          user_id:readerSession.user.id,
+          book_id:bookId,
+          chapter_id:sections[current].id,
+          section_index:current,
+          progress_percent:Number((((current+1)/sections.length)*100).toFixed(2)),
+          updated_at:new Date().toISOString()
+        };
+        const {error}=await supabase.from("reader_progress").upsert(row,{onConflict:"user_id,book_id"});
+        if(error) status.textContent="Saved on this device, but account sync failed: "+error.message;
+      }
 
       function render() {
-        const section = sections[current];
-        title.textContent = section.title;
-        subtitle.textContent = section.subtitle;
-        kicker.textContent = section.kicker;
+        current=Math.max(0,Math.min(sections.length-1,current));
+        const section=sections[current];
+        title.textContent=section.title;
+        subtitle.textContent=section.subtitle||"";
+        kicker.textContent=section.kicker||"";
         readingText.replaceChildren();
 
-        if (section.isExcerpt) {
+        if(Array.isArray(section.paragraphs) && section.paragraphs.length) {
           section.paragraphs.forEach(function (paragraph) {
-            const p = document.createElement("p");
-            p.textContent = paragraph;
+            const p=document.createElement("p");
+            p.textContent=paragraph;
             readingText.appendChild(p);
           });
-          const note = document.createElement("div");
-          note.className = "lockedNote";
-          note.textContent = section.kicker === "Opening preview"
-            ? "You are reading a short excerpt from the published introduction. The full manuscript is not included in this public preview."
-            : "You are reading a short sample from Chapter One. The remaining chapter and full manuscript are not included in this public preview.";
-          readingText.appendChild(note);
+          if(section.isExcerpt) {
+            const note=document.createElement("div");
+            note.className="lockedNote";
+            note.textContent="You are reading a short sample from the published book. The remaining manuscript is not included in this public preview.";
+            readingText.appendChild(note);
+          }
         } else {
-          const p = document.createElement("p");
-          p.className = "chapterSummary";
-          p.textContent = section.summary;
+          const p=document.createElement("p");
+          p.className="chapterSummary";
+          p.textContent=section.summary||"A reading preview for this section is being prepared.";
           readingText.appendChild(p);
-          const note = document.createElement("div");
-          note.className = "lockedNote";
-          note.innerHTML = "<strong>Chapter preview only.</strong> This page shows the chapter guide, not the full chapter text. Protected full-book reading will be added after reader accounts and server-side access checks are ready.";
+          const note=document.createElement("div");
+          note.className="lockedNote";
+          note.textContent="Chapter guide only. The complete chapter is kept in private storage and is not included in the public preview.";
           readingText.appendChild(note);
         }
 
-        list.querySelectorAll(".chapterBtn").forEach(function (button, index) {
-          button.classList.toggle("active", index === current);
-          button.setAttribute("aria-current", index === current ? "true" : "false");
+        list.querySelectorAll(".chapterBtn").forEach(function(button,index) {
+          button.classList.toggle("active",index===current);
+          button.setAttribute("aria-current",index===current?"true":"false");
         });
-
-        const percent = Math.round(((current + 1) / sections.length) * 100);
-        progressFill.style.width = percent + "%";
-        progressLabel.textContent = "Preview " + (current + 1) + " of " + sections.length;
-        previousBtn.disabled = current === 0;
-        nextBtn.disabled = current === sections.length - 1;
-        bookmarkBtn.textContent = bookmark === String(current) ? "★ Bookmarked" : "☆ Bookmark";
-        storageSet(progressKey, current);
-        status.textContent = "Saved on this device: " + section.title + ". This preview progress is not synced across devices.";
+        progressFill.style.width=Math.round(((current+1)/sections.length)*100)+"%";
+        progressLabel.textContent=(fullBookAvailable?"Book":"Preview")+" "+(current+1)+" of "+sections.length;
+        previousBtn.disabled=current===0;
+        nextBtn.disabled=current===sections.length-1;
+        const hasBookmark=fullBookAvailable ? remoteBookmarks.has(current) : bookmarked===String(current);
+        bookmarkBtn.textContent=hasBookmark?"★ Bookmarked":"☆ Bookmark";
+        safeSet(progressKey,current);
+        status.textContent=fullBookAvailable
+          ? "Reading position saved to this device and synced to your reader account when the connection is available."
+          : "Preview position and bookmark are saved only in this browser on this device.";
+        saveRemoteProgress();
       }
 
-      sections.forEach(function (section, index) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "chapterBtn";
-        button.innerHTML = "<small>" + section.kicker + "</small>" + section.title;
-        button.addEventListener("click", function () {
-          current = index;
-          render();
-          if (window.innerWidth <= 820) {
-            document.querySelector(".readerPanel").scrollIntoView({behavior:"smooth", block:"start"});
+      previousBtn.addEventListener("click",function(){if(current>0){current--;render();}});
+      nextBtn.addEventListener("click",function(){if(current<sections.length-1){current++;render();}});
+      document.getElementById("startOver").addEventListener("click",function(){current=0;render();});
+
+      bookmarkBtn.addEventListener("click",async function() {
+        if(fullBookAvailable && readerSession?.user && supabase) {
+          const already=remoteBookmarks.has(current);
+          const section=sections[current];
+          if(already) {
+            const {error}=await supabase.from("reader_bookmarks")
+              .delete().eq("book_id",bookId).eq("chapter_id",section.id).eq("section_index",current);
+            if(error){status.textContent="Could not remove account bookmark: "+error.message;return;}
+            remoteBookmarks.delete(current);
+          } else {
+            const {error}=await supabase.from("reader_bookmarks").upsert({
+              user_id:readerSession.user.id,
+              book_id:bookId,
+              chapter_id:section.id,
+              section_index:current,
+              label:section.title
+            },{onConflict:"user_id,book_id,chapter_id,section_index"});
+            if(error){status.textContent="Could not save account bookmark: "+error.message;return;}
+            remoteBookmarks.add(current);
           }
-        });
-        list.appendChild(button);
+          render();
+          status.textContent=already?"Bookmark removed from your reader account.":"Bookmark saved to your reader account.";
+          return;
+        }
+        bookmarked=bookmarked===String(current)?"":String(current);
+        safeSet(bookmarkKey,bookmarked);
+        render();
+        status.textContent=bookmarked?"Preview bookmark saved on this device.":"Preview bookmark removed from this device.";
       });
 
-      previousBtn.addEventListener("click", function () { if (current > 0) { current--; render(); } });
-      nextBtn.addEventListener("click", function () { if (current < sections.length - 1) { current++; render(); } });
-      document.getElementById("startOver").addEventListener("click", function () { current = 0; render(); });
-      bookmarkBtn.addEventListener("click", function () {
-        bookmark = bookmark === String(current) ? "" : String(current);
-        storageSet(bookmarkKey, bookmark);
-        render();
-        status.textContent = bookmark ? "Bookmark saved on this device." : "Bookmark cleared on this device.";
+      fontSize=Math.max(17,Math.min(23,Number(safeGet(fontKey,"19"))||19));
+      document.documentElement.style.setProperty("--read-size",fontSize+"px");
+      document.getElementById("smallerText").addEventListener("click",function(){
+        fontSize=Math.max(17,fontSize-1);
+        document.documentElement.style.setProperty("--read-size",fontSize+"px");
+        safeSet(fontKey,fontSize);
       });
-      document.getElementById("smallerText").addEventListener("click", function () {
-        fontSize = Math.max(17, fontSize - 1);
-        document.documentElement.style.setProperty("--read-size", fontSize + "px");
-        storageSet(fontKey, fontSize);
+      document.getElementById("largerText").addEventListener("click",function(){
+        fontSize=Math.min(23,fontSize+1);
+        document.documentElement.style.setProperty("--read-size",fontSize+"px");
+        safeSet(fontKey,fontSize);
       });
-      document.getElementById("largerText").addEventListener("click", function () {
-        fontSize = Math.min(23, fontSize + 1);
-        document.documentElement.style.setProperty("--read-size", fontSize + "px");
-        storageSet(fontKey, fontSize);
-      });
-      const savedTheme = storageGet(themeKey, "dark");
-      if (savedTheme === "light") document.body.classList.add("lightReader");
-      document.getElementById("themeToggle").addEventListener("click", function () {
+
+      if(safeGet(themeKey,"dark")==="light") document.body.classList.add("lightReader");
+      document.getElementById("themeToggle").addEventListener("click",function(){
         document.body.classList.toggle("lightReader");
-        const light = document.body.classList.contains("lightReader");
-        storageSet(themeKey, light ? "light" : "dark");
-        this.textContent = light ? "Dark reader" : "Light reader";
+        const light=document.body.classList.contains("lightReader");
+        safeSet(themeKey,light?"light":"dark");
+        this.textContent=light?"Dark reader":"Light reader";
       });
-      document.getElementById("themeToggle").textContent = document.body.classList.contains("lightReader") ? "Dark reader" : "Light reader";
+      document.getElementById("themeToggle").textContent=document.body.classList.contains("lightReader")?"Dark reader":"Light reader";
+
+      buildChapterList();
       render();
+      loadFullBookForReader().then(function(){buildChapterList();render();}).catch(function(error){
+        showSignInNotice("The reader could not complete the access check. The public preview remains available. Please ask the site administrator to check the database and private manuscript upload.");
+        status.textContent="Access check error: "+(error.message||"Please try again later.");
+      });
+
+      // If the user signs in while this page remains open, refresh the access check.
+      window.addEventListener("focus",function(){
+        if(supabase) {
+          supabase.auth.getSession().then(function(result){
+            if(result.data?.session?.user?.id !== readerSession?.user?.id) {
+              loadFullBookForReader().then(function(){buildChapterList();render();}).catch(function(){});
+            }
+          });
+        }
+      });
     })();
   </script>
 </body>
