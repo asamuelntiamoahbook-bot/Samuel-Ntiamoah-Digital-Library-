@@ -1,90 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#183c30">
-<title>Digital Reading Room | Samuel Ntiamoah</title>
-<style>
-:root{--green:#183c30;--green2:#244c3d;--gold:#c8a96b;--cream:#f8f6f0;--ink:#26312b;--muted:#68736c}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.7 Georgia,serif}
-header{background:linear-gradient(120deg,var(--green),#315b48);color:white;text-align:center;padding:65px 20px}
-header .eyebrow{font: .75rem Arial,sans-serif;letter-spacing:.2em;color:#e7c98f;text-transform:uppercase}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:12px 0}
-header p{max-width:680px;margin:12px auto;color:#e9eee9}
-main{max-width:1050px;margin:auto;padding:48px 18px}
-.intro{text-align:center;max-width:760px;margin:0 auto 35px}.intro h2{color:var(--green)}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:white;border:1px solid #e6dfd2;border-radius:8px;padding:25px;text-align:center;box-shadow:0 8px 24px #172d230b}
-.card.featured{border:2px solid var(--gold)}
-.card h3{color:var(--green);margin:5px 0}
-.price{font-size:2.3rem;color:var(--green);font-weight:bold;margin:12px 0}
-.label{font: .75rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a7043}
-.button{display:inline-block;background:var(--gold);color:#172d23;text-decoration:none;padding:12px 20px;border-radius:4px;font:bold .9rem Arial,sans-serif;margin-top:12px}
-.details{margin-top:38px;background:#ebe6da;border-radius:8px;padding:25px}
-.details h2{color:var(--green);text-align:center}
-.details ul{max-width:700px;margin:15px auto;padding-left:22px}
-.notice{background:white;border-left:4px solid var(--gold);padding:16px 18px;margin:25px auto;max-width:780px;color:#536057}
-footer{background:#122d23;color:#e8eee9;text-align:center;padding:25px;font: .85rem Arial,sans-serif}
-a.back{color:var(--green)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="Explore the books of Samuel Ntiamoah and discover sample reading experiences in the Digital Reading Room.">
+  <title>Digital Reading Room | Samuel Ntiamoah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#100d18;--panel:#1a1524;--panel2:#211b2e;--ink:#f7f2fb;--muted:#b8afc4;--line:#382d48;--accent:#b99af7;--gold:#e8c995;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -18%,#3a285a 0,transparent 37%),var(--bg);color:var(--ink);font:15px/1.65 "DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:#100d18eF;border-bottom:1px solid #ffffff14;backdrop-filter:blur(16px)}.nav{height:70px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.monogram{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#d9c4ff,#7856ba);color:#170e25;font:700 19px "Playfair Display",Georgia,serif}.navlinks{display:flex;gap:23px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--ink)}
+    .hero{padding:66px 0 46px;text-align:center}.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.hero h1{font:600 clamp(34px,6vw,60px)/1.06 "Playfair Display",Georgia,serif;max-width:850px;margin:15px auto}.hero p{max-width:710px;margin:0 auto;color:var(--muted);font-size:15px}.heroActions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid var(--line);border-radius:12px;font-size:12px;font-weight:700;transition:transform .18s,border-color .18s}.btn:hover{transform:translateY(-2px);border-color:var(--accent)}.btnPrimary{background:linear-gradient(135deg,#c6aff4,#9778d6);border-color:transparent;color:#1c1428}.btnSecondary{background:#ffffff08}
+    .notice{margin:0 auto 40px;max-width:850px;padding:17px 19px;border:1px solid #8d70ba55;border-left:3px solid var(--accent);border-radius:13px;background:#b99af710;color:#dfd6eb;font-size:12px}.notice strong{color:var(--gold)}
+    .sectionHead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.sectionHead h2{font:600 clamp(25px,4vw,36px)/1.15 "Playfair Display",Georgia,serif;margin:7px 0}.sectionHead p{margin:0;color:var(--muted);font-size:13px}
+    .bookGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;padding-bottom:55px}.bookCard{display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#211b2e,#171321);min-width:0}.cover{width:108px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 12px 30px #0007;background:#2b2533}.bookCategory{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:700}.bookCard h3{font:600 19px/1.18 "Playfair Display",Georgia,serif;margin:7px 0}.bookCard p{font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 12px}.cardActions{display:flex;gap:8px;flex-wrap:wrap}.smallBtn{display:inline-flex;padding:8px 10px;border-radius:9px;border:1px solid var(--line);font-size:10px;font-weight:700}.smallBtn.primary{background:#b99af71a;border-color:#b99af755;color:#e9ddff}
+    .feature{display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding:28px;border-radius:20px;border:1px solid #725a9c;background:linear-gradient(120deg,#302344,#1b1527);margin-bottom:55px}.feature h2{font:600 clamp(24px,4vw,36px)/1.15 "Playfair Display",Georgia,serif;margin:8px 0}.feature p{max-width:700px;color:#d1c5df;font-size:13px;margin:0}.feature .btn{white-space:nowrap}
+    .future{margin-bottom:58px;padding:27px;border:1px solid var(--line);border-radius:18px;background:#ffffff05}.future h2{font:600 25px "Playfair Display",Georgia,serif;margin:0 0 10px}.future p{color:var(--muted);font-size:13px;margin:7px 0}.futureList{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.futureItem{padding:14px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff0d;color:#ddd4e7;font-size:12px}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:11px}.footInner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footLinks{display:flex;gap:17px}.footLinks a:hover{color:var(--ink)}
+    @media(max-width:980px){.bookGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.wrap{width:calc(100% - 26px)}.nav{height:62px}.brand{font-size:10px}.navlinks{gap:12px;font-size:11px}.hero{padding:48px 0 34px}.hero p{font-size:13px}.bookGrid{grid-template-columns:1fr;gap:12px}.bookCard{grid-template-columns:100px 1fr;padding:13px}.cover{width:100px}.sectionHead{display:block}.feature{grid-template-columns:1fr;padding:22px}.feature .btn{justify-self:start}.futureList{grid-template-columns:1fr}.footInner{display:block}.footLinks{margin-top:12px;flex-wrap:wrap}}
+  </style>
 </head>
 <body>
-<header>
-<p class="eyebrow">Read. Reflect. Become.</p>
-<h1>SAMUEL NTIAMOAH<br>DIGITAL READING ROOM</h1>
-<p>A dedicated online space to experience the complete books of Samuel Ntiamoah—one page, one chapter and one new perspective at a time.</p>
-</header>
-<main>
-<section class="intro">
-<h2>Choose Your Reading Access</h2>
-<p>Affordable full-book access is being prepared. The prices below are proposed plans; checkout and secure access will only be enabled after payment verification and reader accounts are connected.</p>
-</section>
-<section class="prices" aria-label="Reading access prices">
-<article class="card">
-<p class="label">Individual access</p>
-<h3>One Book</h3>
-<p class="price">GH₵10</p>
-<p>Permanent online reading access to one selected featured book.</p>
-<span class="button" aria-disabled="true" style="opacity:.65;cursor:default">Access setup in progress</span>
-</article>
-<article class="card featured">
-<p class="label">Best value</p>
-<h3>Three-Book Collection</h3>
-<p class="price">GH₵25</p>
-<p>Permanent online reading access to all three featured books.</p>
-<span class="button" aria-disabled="true" style="opacity:.65;cursor:default">Collection setup in progress</span>
-</article>
-</section>
-<section class="card" style="max-width:680px;margin:28px auto 0">
-<p class="label">Try the reading interface</p>
-<h3>The Power of Human Attraction — Reader Preview</h3>
-<p>Explore the chapter selector and see the reader layout being prepared for this book.</p>
-<a class="button" href="reader.html">Open Reader Preview</a>
-<p style="font: .82rem Arial,sans-serif;color:#68736c;margin-top:12px">This is a demonstration only. The complete manuscript and paid reader access are not yet enabled.</p>
-</section>
-<section class="card" style="max-width:680px;margin:28px auto 0">
-<p class="label">Try the reading interface</p>
-<h3>The Woman of You — Reader Preview</h3>
-<p>Explore the chapter list, move between sections and see how the online reading space is being designed.</p>
-<a class="button" href="woman-reader.html">Open Reader Preview</a>
-<p style="font: .82rem Arial,sans-serif;color:#68736c;margin-top:12px">This is a demonstration only. The complete manuscript and paid reader access are not yet enabled.</p>
-</section>
-<section class="card" style="max-width:680px;margin:28px auto 0"><p class="label">Try the reading interface</p><h3>Life in Numbers — Reader Preview</h3><p>Explore the book structure, move between its number sections and see how the online reading space is being designed.</p><a class="button" href="life-in-numbers-reader.html">Open Reader Preview</a><p style="font: .82rem Arial,sans-serif;color:#68736c;margin-top:12px">This is a demonstration only. The complete manuscript and paid reader access are not yet enabled.</p></section>
-<section class="details">
-<h2>A Better Reading Experience</h2>
-<ul>
-<li>Read the complete book online.</li>
-<li>Use a reader-friendly interface on your phone, tablet or computer.</li>
-<li>Return to your books after purchase.</li>
-<li>Continue from your last chapter and reading position.</li>
-<li>Choose individual books or a collection.</li>
-<li>Pay through supported Mobile Money services once payment integration is activated.</li>
-</ul>
-</section>
-<div class="notice"><strong>Important: paid access is not active yet.</strong> The GH₵10 individual-book price and GH₵25 three-book collection are proposed prices, not active offers. Please do not send payment for reading access yet. The next stage is to connect Paystack to a secure server, verify each successful payment and then unlock the correct book automatically. Reading progress will be saved after reader accounts are added.</div>
-<p style="text-align:center"><a class="back" href="index.html">← Return to Samuel Ntiamoah's Digital Library</a></p>
-</main>
-<footer>© 2026 Samuel Ntiamoah. All Rights Reserved.</footer>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="monogram">SN</span><span>Samuel Ntiamoah<br>Digital Reading Room</span></a>
+      <nav class="navlinks" aria-label="Main navigation"><a href="index.html">Library</a><a href="author.html">About the Author</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Read · Reflect · Become</div>
+      <h1>A reading space for ideas that stay with you.</h1>
+      <p>Explore the books of Samuel Ntiamoah, discover what each work is about, and open the sample reading experiences currently available.</p>
+      <div class="heroActions"><a class="btn btnPrimary" href="#collection">Explore the collection ↓</a><a class="btn btnSecondary" href="author.html">Meet the author</a></div>
+    </section>
+
+    <section class="notice" aria-label="Access status">
+      <strong>Reading access update:</strong> This room currently provides book information and selected reading previews. Complete paid access, reader accounts and cross-device progress are still being developed. No payment is collected on this page. Please do not send money for digital access until the secure checkout and access system is officially activated.
+    </section>
+
+    <section class="wrap" id="collection">
+      <div class="sectionHead"><div><div class="eyebrow">The collection</div><h2>Explore the books</h2><p>Original titles and cover artwork are retained. Choose a book to explore its details or available preview.</p></div></div>
+      <div class="bookGrid">
+        <article class="bookCard">
+          <img class="cover" src="assets/covers/power-of-human-attraction.jpg" alt="The Power of Human Attraction cover">
+          <div><div class="bookCategory">Relationships</div><h3>The Power of Human Attraction</h3><p>A relationship-focused exploration of connection, attraction, awareness and understanding.</p><div class="cardActions"><a class="smallBtn primary" href="reader.html">Read sample</a><a class="smallBtn" href="power-of-human-attraction.html">Book details</a></div></div>
+        </article>
+        <article class="bookCard">
+          <img class="cover" src="assets/covers/the-woman-of-you.jpg" alt="The Woman of You cover" loading="lazy">
+          <div><div class="bookCategory">Identity & personal growth</div><h3>The Woman of You</h3><p>An inspirational reflection on womanhood, identity, purpose, relationships and becoming.</p><div class="cardActions"><a class="smallBtn primary" href="woman-reader.html">Reader preview</a><a class="smallBtn" href="the-woman-of-you.html">Book details</a></div></div>
+        </article>
+        <article class="bookCard">
+          <img class="cover" src="assets/covers/life-in-numbers.jpg" alt="Life in Numbers cover" loading="lazy">
+          <div><div class="bookCategory">Reflection</div><h3>Life in Numbers</h3><p>Short reflections using numbers as metaphors for life's seasons, choices and experiences.</p><div class="cardActions"><a class="smallBtn primary" href="life-in-numbers-reader.html">Reader preview</a><a class="smallBtn" href="life-in-numbers.html">Book details</a></div></div>
+        </article>
+        <article class="bookCard">
+          <img class="cover" src="assets/covers/behind-the-hours-of-darkness.webp" alt="Behind the Hours of Darkness cover" loading="lazy">
+          <div><div class="bookCategory">Earlier work</div><h3>Behind the Hours of Darkness</h3><p>One of the author's earlier published works. Explore its book page for more information.</p><div class="cardActions"><a class="smallBtn primary" href="behind-the-hours-of-darkness.html">Book details</a></div></div>
+        </article>
+        <article class="bookCard">
+          <img class="cover" src="assets/covers/ant-of-life.webp" alt="Ant of Life cover" loading="lazy">
+          <div><div class="bookCategory">Earlier work</div><h3>Ant of Life</h3><p>A work in the author's collection. The title is presented as <em>Ant of Life</em>.</p><div class="cardActions"><a class="smallBtn primary" href="ant-of-life.html">Book details</a></div></div>
+        </article>
+        <article class="bookCard">
+          <img class="cover" src="assets/covers/the-mind-of-the-living.webp" alt="The Mind of the Living cover" loading="lazy">
+          <div><div class="bookCategory">Reflection</div><h3>The Mind of the Living</h3><p>Reflective writing on the mind, identity and the inner life.</p><div class="cardActions"><a class="smallBtn primary" href="the-mind-of-the-living.html">Book details</a></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap feature">
+      <div><div class="eyebrow">Featured reading preview</div><h2>Begin with The Power of Human Attraction.</h2><p>Open the redesigned reading experience, explore the opening introduction and sample from Chapter One, adjust the text size, bookmark a section and continue from your saved preview position on this device.</p></div>
+      <a class="btn btnPrimary" href="reader.html">Open the reader →</a>
+    </section>
+
+    <section class="wrap future">
+      <div class="eyebrow">The next stage</div>
+      <h2>Building the complete digital reading experience.</h2>
+      <p>The goal is to make the books accessible through a comfortable online reader, with secure access after confirmed payment.</p>
+      <div class="futureList">
+        <div class="futureItem">A reader-friendly experience on phones, tablets and computers.</div>
+        <div class="futureItem">Individual book access and collection access after verification.</div>
+        <div class="futureItem">Reader accounts that remember the last chapter across devices.</div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footInner"><span>© <span id="year">2026</span> Samuel Ntiamoah. All rights reserved.</span><div class="footLinks"><a href="index.html">Digital Library</a><a href="author.html">Author profile</a><a href="#collection">Back to books ↑</a></div></div></footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
