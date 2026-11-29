@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="Sign in to your Samuel Ntiamoah Digital Reading Room account.">
+  <title>Reader Account | Samuel Ntiamoah Digital Reading Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#100d18;--panel:#1b1525;--ink:#f7f2fb;--muted:#b8afc4;--line:#3b304b;--accent:#b99af7;--gold:#e8c995}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% -15%,#3a285a 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.6 "DM Sans",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.top{height:68px;border-bottom:1px solid #ffffff15;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1080px)/2))}
+    .brand{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.monogram{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#d9c4ff,#7856ba);color:#170e25;font:700 18px "Playfair Display",Georgia,serif}
+    .top a:last-child{color:var(--muted);font-size:12px}.shell{width:min(1000px,calc(100% - 30px));margin:42px auto 65px;display:grid;grid-template-columns:1fr 410px;gap:30px;align-items:center}
+    .intro .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}.intro h1{font:600 clamp(34px,5vw,56px)/1.08 "Playfair Display",Georgia,serif;margin:13px 0 17px}.intro p{max-width:520px;color:var(--muted);font-size:14px}.benefits{display:grid;gap:10px;margin-top:25px}.benefit{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#ffffff06;color:#ddd4e7;font-size:12px}
+    .panel{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#211b2e,#171321);box-shadow:0 25px 70px #05030b55}.panel h2{font:600 27px "Playfair Display",Georgia,serif;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 19px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;background:#0e0b14;border-radius:11px;margin:16px 0}.tab{border:0;background:transparent;color:var(--muted);padding:9px;border-radius:8px;cursor:pointer;font:600 12px "DM Sans",Arial,sans-serif}.tab.active{background:#b99af71b;color:var(--ink);box-shadow:inset 0 0 0 1px #b99af74a}
+    label{display:block;margin:12px 0 6px;color:#d7cce3;font-size:11px;font-weight:600}input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#100d18;color:var(--ink);font:13px "DM Sans",Arial,sans-serif;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #b99af71c}
+    .primary{width:100%;margin-top:16px;border:0;border-radius:10px;padding:13px;background:linear-gradient(135deg,#c6aff4,#9778d6);color:#1c1428;font:700 12px "DM Sans",Arial,sans-serif;cursor:pointer}.primary:disabled{opacity:.5;cursor:not-allowed}
+    .secondary{border:1px solid var(--line);background:#ffffff08;color:var(--ink);border-radius:10px;padding:10px 13px;cursor:pointer;font:600 12px "DM Sans",Arial,sans-serif}
+    .form{display:none}.form.active{display:block}.message{min-height:22px;margin:11px 0 0;color:var(--gold);font-size:11px}.security{margin-top:17px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.6}
+    .session{display:none}.session.show{display:block}.sessionBox{padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff07;margin:14px 0}.sessionBox strong{display:block;overflow-wrap:anywhere}.accessNote{font-size:11px;color:var(--muted)}
+    .setup{display:none;margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--gold);border-radius:8px;background:#e8c99512;color:#e6dcc8;font-size:11px;line-height:1.6}.setup.show{display:block}
+    footer{text-align:center;color:var(--muted);font-size:10px;padding:20px}
+    @media(max-width:800px){.shell{grid-template-columns:1fr;max-width:520px;margin-top:25px}.intro{text-align:center}.intro p{margin-inline:auto}.benefits{text-align:left}.panel{order:2}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span class="monogram">SN</span><span>Samuel Ntiamoah<br>Digital Reading Room</span></a>
+    <a href="reading-room.html">Return to Reading Room ←</a>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">Your reading journey</div>
+      <h1>A personal space for the books you choose.</h1>
+      <p>Create a reader account or sign in to return to your reading space. As the protected reading system is connected, your account will be used to save eligible reading progress and recognise books assigned to you.</p>
+      <div class="benefits">
+        <div class="benefit">Your own reader identity, separate from the public book catalogue.</div>
+        <div class="benefit">A foundation for saving reading progress across devices.</div>
+        <div class="benefit">Book access will be granted only after an administrator or verified payment process assigns it.</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Reader account">
+      <div id="authPanel">
+        <h2>Reader account</h2>
+        <p class="sub">Sign in or create an account with your email address.</p>
+        <div class="tabs" role="tablist"><button class="tab active" id="loginTab" type="button">Sign in</button><button class="tab" id="signupTab" type="button">Create account</button></div>
+        <form id="loginForm" class="form active">
+          <label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required>
+          <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="8" required>
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+        <form id="signupForm" class="form">
+          <label for="fullName">Your name</label><input id="fullName" type="text" autocomplete="name" maxlength="90" required>
+          <label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required>
+          <label for="signupPassword">Create a password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="primary" type="submit">Create reader account</button>
+        </form>
+        <button class="secondary" id="forgotBtn" type="button" style="margin-top:12px;width:100%">Forgot password?</button>
+        <div class="message" id="authMessage" aria-live="polite"></div>
+        <div class="setup" id="setupNotice">Account sign-in is not connected yet. The secure database and authentication service still need to be configured by the site owner. No password is being collected or stored by this page while setup is incomplete.</div>
+        <div class="security">Your password is handled by the authentication provider, not stored in the website files. This reader account does not automatically grant access to paid books.</div>
+      </div>
+
+      <div class="session" id="sessionPanel">
+        <div class="eyebrow">Signed in</div><h2>Welcome to your reading room.</h2>
+        <div class="sessionBox"><strong id="sessionEmail"></strong><span class="accessNote">Reader account connected.</span></div>
+        <p class="accessNote">Your bookshelf will show books assigned to this account when the entitlement system is enabled. Signing in alone does not unlock a book.</p>
+        <a class="primary" style="display:block;text-align:center;text-decoration:none" href="reading-room.html">Explore the reading room</a>
+        <button class="secondary" id="signOutBtn" type="button" style="width:100%;margin-top:10px">Sign out</button>
+        <div class="message" id="sessionMessage" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Samuel Ntiamoah. All rights reserved.</footer>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./assets/js/supabase-config.js";
+
+    const byId = id => document.getElementById(id);
+    const authMessage = byId("authMessage");
+    const setupNotice = byId("setupNotice");
+    const authPanel = byId("authPanel");
+    const sessionPanel = byId("sessionPanel");
+    let supabase = null;
+
+    function message(text) { authMessage.textContent = text; }
+    function setBusy(form, busy) {
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = busy;
+      button.textContent = busy ? "Please wait…" : (form.id === "loginForm" ? "Sign in" : "Create reader account");
+    }
+    function switchTab(mode) {
+      const login = mode === "login";
+      byId("loginTab").classList.toggle("active", login);
+      byId("signupTab").classList.toggle("active", !login);
+      byId("loginForm").classList.toggle("active", login);
+      byId("signupForm").classList.toggle("active", !login);
+      message("");
+    }
+    byId("loginTab").addEventListener("click", () => switchTab("login"));
+    byId("signupTab").addEventListener("click", () => switchTab("signup"));
+
+    function showSession(user) {
+      authPanel.style.display = "none";
+      sessionPanel.classList.add("show");
+      byId("sessionEmail").textContent = user.email || "Signed-in reader";
+    }
+    function showAuth() {
+      authPanel.style.display = "block";
+      sessionPanel.classList.remove("show");
+    }
+
+    if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+      setupNotice.classList.add("show");
+      document.querySelectorAll("#loginForm input,#signupForm input,#loginForm button,#signupForm button,#forgotBtn").forEach(el => el.disabled = true);
+    } else {
+      try {
+        supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user) showSession(session.user);
+        supabase.auth.onAuthStateChange((_event, sessionNow) => {
+          if (sessionNow?.user) showSession(sessionNow.user);
+          else showAuth();
+        });
+      } catch (error) {
+        setupNotice.textContent = "The account service configuration could not be loaded. Please ask the site administrator to check the Supabase project URL and publishable key.";
+        setupNotice.classList.add("show");
+      }
+    }
+
+    byId("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!supabase) return;
+      const form = event.currentTarget; setBusy(form, true); message("");
+      try {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: byId("loginEmail").value.trim(),
+          password: byId("loginPassword").value
+        });
+        if (error) throw error;
+        message("Signed in successfully.");
+      } catch (error) { message(error.message || "Unable to sign in. Check your details and try again."); }
+      finally { setBusy(form, false); }
+    });
+
+    byId("signupForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!supabase) return;
+      const form = event.currentTarget; setBusy(form, true); message("");
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email: byId("signupEmail").value.trim(),
+          password: byId("signupPassword").value,
+          options: {
+            data: { full_name: byId("fullName").value.trim() },
+            emailRedirectTo: new URL("reader-account.html", window.location.href).href
+          }
+        });
+        if (error) throw error;
+        message(data.session ? "Your reader account has been created." : "Check your email for the account confirmation link.");
+      } catch (error) { message(error.message || "Unable to create your account. Please try again."); }
+      finally { setBusy(form, false); }
+    });
+
+    byId("forgotBtn").addEventListener("click", async () => {
+      if (!supabase) return;
+      const email = byId("loginEmail").value.trim();
+      if (!email) { message("Enter your email address in the sign-in form first."); return; }
+      try {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: new URL("reader-account.html", window.location.href).href
+        });
+        if (error) throw error;
+        message("If an account exists for that address, a password reset email has been sent.");
+      } catch (error) { message(error.message || "Unable to start password recovery."); }
+    });
+
+    byId("signOutBtn").addEventListener("click", async () => {
+      if (!supabase) return;
+      const { error } = await supabase.auth.signOut();
+      byId("sessionMessage").textContent = error ? error.message : "You have signed out.";
+    });
+  </script>
+</body>
+</html>
