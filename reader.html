@@ -268,7 +268,9 @@
         remoteBookmarks=new Set((data||[]).map(row=>Number(row.section_index)).filter(Number.isInteger));
       }
 
-      async function loadFullBookForReader() {
+      let accessCheckPromise = null;
+
+      async function performFullBookAccessCheck() {
         // Clear any previously loaded private manuscript before re-checking the session
         // and entitlement. This also handles access revocation and account switching.
         resetToPublicPreview();
@@ -317,6 +319,15 @@
         }
         buildChapterList();
         showNotice("Full-book access confirmed for this reader account. The complete book has been loaded from private storage. Your reading position and bookmarks can now be saved to your account.");
+      }
+
+      function loadFullBookForReader() {
+        // Reuse one access request across initial load and auth/focus events.
+        if (accessCheckPromise) return accessCheckPromise;
+        accessCheckPromise = performFullBookAccessCheck().finally(function () {
+          accessCheckPromise = null;
+        });
+        return accessCheckPromise;
       }
 
       async function saveRemoteProgress() {
