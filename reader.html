@@ -173,8 +173,8 @@
       ];
 
       let sections = previewSections;
-      let current = 0;
-      let bookmarked = localStorage.getItem(bookmarkKey) || "";
+      let current = Math.max(0, Math.min(previewSections.length - 1, Number(safeGet(progressKey, "0")) || 0));
+      let bookmarked = safeGet(bookmarkKey, "");
       let remoteBookmarks = new Set();
       let fullBookAvailable = false;
       let supabase = null;
