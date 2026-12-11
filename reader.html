@@ -181,7 +181,11 @@
       let bookmarked = safeGet(bookmarkKey, "");
       let remoteBookmarks = new Set();
       let fullBookAvailable = false;
-      let supabase = null;
+      // Create one Supabase client for the page lifetime so auth state and storage
+      // share the same session manager. Recreating clients during checks can race.
+      let supabase = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
+        ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+        : null;
       let readerSession = null;
       let fontSize = 19;
 
@@ -282,7 +286,6 @@
           showSignInNotice("You're welcome to keep reading this public preview without an account. Sign-in is optional.");
           return;
         }
-        supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
         const {data:{session},error:sessionError}=await supabase.auth.getSession();
         if(sessionError) throw sessionError;
         readerSession=session;
@@ -295,6 +298,7 @@
           .from("reader_entitlements")
           .select("book_id,status")
           .eq("book_id",bookId)
+          .eq("user_id",session.user.id)
           .eq("status","active")
           .maybeSingle();
         if(entitlementError) throw entitlementError;
