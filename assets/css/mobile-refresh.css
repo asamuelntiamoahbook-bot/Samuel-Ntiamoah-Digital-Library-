@@ -55,6 +55,7 @@
 
   .topbar .nav,
   header.top {
+    flex-wrap: wrap;
     min-height: 62px;
     height: auto;
     gap: 10px;
@@ -67,6 +68,13 @@
     max-width: 72%;
     line-height: 1.35;
     letter-spacing: .08em !important;
+  }
+
+  .topbar .navlinks {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12px;
   }
 
   .topbar .navlinks:not(.open) {
@@ -291,7 +299,7 @@
   .toplinks a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 44px;
   }
 
   .bookHead {
