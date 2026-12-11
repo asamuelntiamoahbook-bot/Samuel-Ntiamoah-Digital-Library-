@@ -26,75 +26,121 @@
   <link rel="stylesheet" href="assets/css/mobile-refresh.css">
 
 <link rel="stylesheet" href="assets/css/navigation-ui.css">
+  <link rel="stylesheet" href="assets/css/reading-room-refresh.css">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="index.html"><span class="monogram">SN</span><span>Samuel Ntiamoah<br>Digital Reading Room</span></a>
-      <nav class="navlinks" aria-label="Main navigation"><a href="index.html">Library</a><a href="reader-account.html">Reader Account</a><a href="author.html">About the Author</a></nav>
+      <nav class="navlinks" aria-label="Main navigation"><a href="index.html#library">Browse books</a><a href="reader-account.html">Reader account</a><a href="author.html">About the author</a></nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="rr-hero">
       <div class="eyebrow">Read · Reflect · Become</div>
       <h1>A reading space for ideas that stay with you.</h1>
       <p>Explore the books of Samuel Ntiamoah, discover what each work is about, and open the sample reading experiences currently available.</p>
       <div class="heroActions"><a class="btn btnPrimary" href="#collection">Explore the collection ↓</a><a class="btn btnSecondary" href="author.html">Meet the author</a></div>
     </section>
 
-    <section class="notice" aria-label="Access status">
+    <section class="rr-access" aria-label="Access status">
       <strong>Open guest access:</strong> You can browse the collection and read available public previews without creating an account or signing in. Signing in is optional and adds a personal bookshelf and saved reading progress; full-book access is available for titles assigned to your account. More full-book manuscripts are being added. No payment is collected on this page, so please do not send money for digital access until secure checkout is officially activated.
     </section>
 
-    <section class="wrap" id="collection">
-      <div class="sectionHead"><div><div class="eyebrow">The collection</div><h2>Explore the books</h2><p>Original titles and cover artwork are retained. Choose a book to explore its details or available preview.</p></div></div>
-      <div class="bookGrid">
-        <article class="bookCard">
-          <img class="cover" src="assets/covers/power-of-human-attraction.jpg" alt="The Power of Human Attraction cover">
+    <section class="rr-shell" id="collection">
+      <div class="rr-section-head"><div><div class="eyebrow">The collection</div><h2>Explore the books</h2><p>Search the catalogue or narrow it by subject. Every title keeps its original cover artwork.</p></div></div>
+      <div class="rr-tools">
+        <label class="rr-search"><span class="visuallyHidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search the collection</span><input id="rrSearch" type="search" placeholder="Search titles, themes or ideas…" autocomplete="off"></label>
+        <div class="rr-filters" role="group" aria-label="Filter books by category"><button class="rr-filter" type="button" data-rr-filter="all" aria-pressed="true">All books</button><button class="rr-filter" type="button" data-rr-filter="relationships" aria-pressed="false">Relationships</button><button class="rr-filter" type="button" data-rr-filter="growth" aria-pressed="false">Personal growth</button><button class="rr-filter" type="button" data-rr-filter="reflection" aria-pressed="false">Reflection</button></div>
+      </div>
+      <p class="rr-count" id="rrCount" aria-live="polite">Showing 6 books</p>
+      <div class="rr-books" id="rrBooks">
+        <article class="rr-card" data-category="relationships" data-search="">
+          <img class="rr-cover" src="assets/covers/power-of-human-attraction.jpg" alt="The Power of Human Attraction cover">
           <div><div class="bookCategory">Relationships</div><h3>The Power of Human Attraction</h3><p>A relationship-focused exploration of connection, attraction, awareness and understanding.</p><div class="cardActions"><a class="smallBtn primary" href="reader.html">Read sample</a><a class="smallBtn" href="power-of-human-attraction.html">Book details</a></div></div>
         </article>
-        <article class="bookCard">
-          <img class="cover" src="assets/covers/the-woman-of-you.jpg" alt="The Woman of You cover" loading="lazy">
+        <article class="rr-card" data-category="growth" data-search="">
+          <img class="rr-cover" src="assets/covers/the-woman-of-you.jpg" alt="The Woman of You cover" loading="lazy">
           <div><div class="bookCategory">Identity & personal growth</div><h3>The Woman of You</h3><p>An inspirational reflection on womanhood, identity, purpose, relationships and becoming.</p><div class="cardActions"><a class="smallBtn primary" href="woman-reader.html">Reader preview</a><a class="smallBtn" href="the-woman-of-you.html">Book details</a></div></div>
         </article>
-        <article class="bookCard">
-          <img class="cover" src="assets/covers/life-in-numbers.jpg" alt="Life in Numbers cover" loading="lazy">
+        <article class="rr-card" data-category="reflection" data-search="">
+          <img class="rr-cover" src="assets/covers/life-in-numbers.jpg" alt="Life in Numbers cover" loading="lazy">
           <div><div class="bookCategory">Reflection</div><h3>Life in Numbers</h3><p>Short reflections using numbers as metaphors for life's seasons, choices and experiences.</p><div class="cardActions"><a class="smallBtn primary" href="life-in-numbers-reader.html">Reader preview</a><a class="smallBtn" href="life-in-numbers.html">Book details</a></div></div>
         </article>
-        <article class="bookCard">
-          <img class="cover" src="assets/covers/behind-the-hours-of-darkness.webp" alt="Behind the Hours of Darkness cover" loading="lazy">
+        <article class="rr-card" data-category="growth" data-search="">
+          <img class="rr-cover" src="assets/covers/behind-the-hours-of-darkness.webp" alt="Behind the Hours of Darkness cover" loading="lazy">
           <div><div class="bookCategory">Earlier work</div><h3>Behind the Hours of Darkness</h3><p>One of the author's earlier published works. Explore its book page for more information.</p><div class="cardActions"><a class="smallBtn primary" href="behind-the-hours-of-darkness.html">Book details</a></div></div>
         </article>
-        <article class="bookCard">
-          <img class="cover" src="assets/covers/ant-of-life.webp" alt="Ant of Life cover" loading="lazy">
+        <article class="rr-card" data-category="growth" data-search="">
+          <img class="rr-cover" src="assets/covers/ant-of-life.webp" alt="Ant of Life cover" loading="lazy">
           <div><div class="bookCategory">Earlier work</div><h3>Ant of Life</h3><p>A work in the author's collection. The title is presented as <em>Ant of Life</em>.</p><div class="cardActions"><a class="smallBtn primary" href="ant-of-life.html">Book details</a></div></div>
         </article>
-        <article class="bookCard">
-          <img class="cover" src="assets/covers/the-mind-of-the-living.webp" alt="The Mind of the Living cover" loading="lazy">
+        <article class="rr-card" data-category="reflection" data-search="">
+          <img class="rr-cover" src="assets/covers/the-mind-of-the-living.webp" alt="The Mind of the Living cover" loading="lazy">
           <div><div class="bookCategory">Reflection</div><h3>The Mind of the Living</h3><p>Reflective writing on the mind, identity and the inner life.</p><div class="cardActions"><a class="smallBtn primary" href="the-mind-of-the-living.html">Book details</a></div></div>
         </article>
       </div>
+      <div class="rr-empty" id="rrEmpty"><p>No books match your search. Try another title or category.</p><button class="btn btnSecondary" id="rrReset" type="button">Clear search and filters</button></div>
     </section>
 
-    <section class="wrap feature">
+    <section class="rr-shell rr-feature">
       <div><div class="eyebrow">Featured reading preview</div><h2>Begin with The Power of Human Attraction.</h2><p>Open the redesigned reading experience, explore the opening introduction and sample from Chapter One, adjust the text size, bookmark a section and continue from your saved preview position on this device.</p></div>
       <a class="btn btnPrimary" href="reader.html">Open the reader →</a>
     </section>
 
-    <section class="wrap future">
+    <section class="rr-shell rr-future">
       <div class="eyebrow">The next stage</div>
       <h2>Building the complete digital reading experience.</h2>
       <p>The goal is to make the books accessible through a comfortable online reader, with secure access after confirmed payment.</p>
-      <div class="futureList">
-        <div class="futureItem">A reader-friendly experience on phones, tablets and computers.</div>
-        <div class="futureItem">Individual book access and collection access after verification.</div>
-        <div class="futureItem">Reader accounts that remember the last chapter across devices.</div>
+      <div class="rr-future-grid">
+        <div class="rr-future-item">A reader-friendly experience on phones, tablets and computers.</div>
+        <div class="rr-future-item">Individual book access and collection access after verification.</div>
+        <div class="rr-future-item">Reader accounts that remember the last chapter across devices.</div>
       </div>
     </section>
   </main>
   <footer><div class="wrap footInner"><span>© <span id="year">2026</span> Samuel Ntiamoah. All rights reserved.</span><div class="footLinks"><a href="index.html">Digital Library</a><a href="author.html">Author profile</a><a href="#collection">Back to books ↑</a></div></div></footer>
-  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+  <script>
+    (() => {
+      "use strict";
+      const search = document.getElementById("rrSearch");
+      const cards = [...document.querySelectorAll("#rrBooks .rr-card")];
+      const filters = [...document.querySelectorAll("[data-rr-filter]")];
+      const count = document.getElementById("rrCount");
+      const empty = document.getElementById("rrEmpty");
+      const reset = document.getElementById("rrReset");
+      let category = "all";
+      function applyFilters() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+          const text = (card.dataset.search + " " + card.textContent).toLowerCase();
+          const show = text.includes(query) && (category === "all" || card.dataset.category === category);
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        count.textContent = "Showing " + visible + " of " + cards.length + " books";
+        empty.style.display = visible ? "none" : "block";
+      }
+      search.addEventListener("input", applyFilters);
+      filters.forEach(button => button.addEventListener("click", () => {
+        category = button.dataset.rrFilter;
+        filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        applyFilters();
+      }));
+      reset.addEventListener("click", () => {
+        search.value = "";
+        category = "all";
+        filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.rrFilter === "all")));
+        applyFilters();
+        search.focus();
+      });
+      const year = document.getElementById("year");
+      if (year) year.textContent = new Date().getFullYear();
+      applyFilters();
+    })();
+  </script>
 
 <script src="assets/js/mobile-navigation.js" defer></script>
 </body>
