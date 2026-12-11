@@ -1,53 +1,46 @@
-# Mobile Revamp — Quality Assurance Record
+# Navigation and Mobile UI Revamp — Quality Assurance Record
 
 Date: 11 December 2026
 
-## Automated repository checks completed
+## Work delivered
 
-- Confirmed that all 16 HTML pages in the repository link to `assets/css/mobile-refresh.css`.
-- Confirmed that all 16 HTML pages include a mobile viewport meta tag.
-- Checked local `href` and `src` references across the 16 HTML pages. No broken page or asset references were found. The single root-relative link in `404.html` is intentional: the page defines a project-site `<base>` URL.
-- Checked the shared stylesheet's braces, comments and quoted strings for structural balance.
-- Confirmed the stylesheet includes mobile and narrow-phone breakpoints and a reduced-motion preference.
-- Confirmed the latest GitHub Pages workflow completed successfully:
-  - Workflow run: 48822283719
-  - Result: build, status report and deployment all succeeded.
-- The six original book-cover image files were left unchanged.
+- Added `assets/js/mobile-navigation.js`, a shared navigation controller.
+- Added `assets/css/navigation-ui.css`, the corresponding responsive navigation layer.
+- Attached both files to all 16 HTML pages in the repository.
+- Added a fixed five-destination mobile navigation bar: Home, Books, Read, Account, and Author.
+- Added active-destination styling and `aria-current="page"` to the selected mobile navigation item.
+- Added a collapsible mobile menu to the Reading Room and main book-reader top bars.
+- Preserved the homepage's existing menu button and improved its accessible expanded/collapsed state.
+- Added click-outside and Escape-key closing for the new collapsible menus.
+- Kept the chapter list in `life-in-numbers-reader.html` intact; it is not treated as site navigation.
+- Added bottom safe-area spacing so the mobile navigation bar does not cover page content.
+- Kept the navigation bar hidden on wider screens.
 
-## Responsive behaviour included in the shared stylesheet
+## Automated checks completed
 
-- Narrow phone layouts (including a 320px minimum viewport).
-- One-column layouts for book detail, account and reader sections.
-- Flexible book cards and cover image sizing.
-- Wrapping navigation and action buttons.
-- Horizontal swipeable chapter navigation in the main reader.
-- Larger touch targets and mobile-friendly form input sizing.
-- Long-word and long-title wrapping.
-- Reduced-motion support and visible keyboard focus styles.
+- JavaScript syntax parse passed for `assets/js/mobile-navigation.js`.
+- CSS structural check passed for `assets/css/navigation-ui.css`.
+- Confirmed all 16 HTML pages reference `mobile-refresh.css`, `navigation-ui.css`, and `mobile-navigation.js`.
+- Confirmed all 16 HTML pages include viewport metadata.
+- Confirmed local page and asset references are valid; the single root-relative link on `404.html` is intentional because that page defines the GitHub Pages project base path.
+- Confirmed the six original cover assets remain present and unchanged.
+- Confirmed public guest browsing and account-based entitlement checks remain in place.
+- The latest navigation commits require a fresh deployment confirmation.
 
-## Manual device test matrix still required
+## Manual test cases still required on physical devices
 
-A real browser/device pass is still required to confirm rendered appearance and touch interaction. Check these widths:
-
-| Viewport | Primary checks |
+| Screen width | Test |
 | --- | --- |
-| 320px | No horizontal page scroll; controls remain visible |
-| 360px | Homepage cards and menus; account forms |
-| 390px | Reading Room cards; book reader chapter strip |
-| 430px | Typography, spacing and reader navigation |
-| Tablet / desktop | Confirm existing wide layouts remain balanced |
+| 320px | Bottom navigation labels fit; page does not scroll horizontally; menu panel stays inside viewport |
+| 360px | Home menu opens/closes; bottom navigation works; book cards remain readable |
+| 390px | Reading Room menu; guest browsing; card actions; reader toolbar |
+| 430px | Account form and bookshelf; reader chapter strip; no overlap with bottom navigation |
+| Tablet | Fixed navigation is hidden; existing wide page layouts remain intact |
+| Desktop | Existing page navigation remains visible and working |
 
-## Manual acceptance checks
+## Important limitations
 
-1. Open the homepage and test the hamburger menu, search field, category filters, saved-book buttons and book detail modal.
-2. Open the Reading Room as a guest and confirm public previews open without signing in.
-3. Open Reader Account and confirm the guest route remains obvious and the sign-in form is usable.
-4. Open each available reader and test chapter selection, previous/next, font controls and bookmarks.
-5. Sign in and confirm only entitlements assigned to the account expose protected manuscript content.
-6. Confirm no private manuscript content is committed to the public GitHub repository.
-
-## Known scope limits
-
-- The stylesheet is a shared responsive refinement layered over existing page designs; it does not replace every page with a new visual design.
-- This repository-level validation does not emulate touch devices or browser rendering. Manual phone screenshots are needed for a visual pass.
-- Paid checkout automation is not part of the mobile revamp and must not be treated as active until secure server-side payment verification is implemented.
+- No real-device browser emulator is available through the GitHub repository connection, so actual screen rendering and touch performance still need a physical-device check.
+- The shared style layer improves and standardises navigation, spacing and touch interaction without rewriting every page's individual content structure.
+- Paid checkout and full-book payment automation are not part of this UI pass.
+- Protected manuscripts must continue to be served only from private storage after the account entitlement check succeeds.
