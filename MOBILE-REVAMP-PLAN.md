@@ -1,6 +1,6 @@
 # Samuel Ntiamoah Digital Library — Mobile Revamp Plan
 
-**Status:** Shared responsive styling, a five-item mobile navigation bar, and collapsible mobile menus have been implemented across all 16 HTML pages. Repository checks have passed. Latest deployment and physical-device visual QA are being confirmed.  
+**Status:** Shared responsive styling and navigation have been implemented across all 16 HTML pages. The homepage and Digital Reading Room have now received dedicated visual and interaction refreshes. Repository checks have passed; latest deployment and physical-device visual QA are being confirmed.  
 **Principle:** Mobile-first without changing original book-cover artwork, exact book titles, manuscript content, or the established author identity.
 
 ## Goals
@@ -20,8 +20,8 @@
 - Retain each page's existing visual identity and original book artwork.
 
 ### Phase 2 — Core journeys
-- Home/library: keep search, category filters, saved-book controls, book details, and the mobile navigation usable.
-- Reading Room: make the collection cards, access notice, and guest route clear and responsive.
+- Home/library: keep search, category filters, saved-book controls, book details, and mobile navigation usable. A dedicated homepage visual refresh has been implemented, including clearer top navigation, refined hero and catalogue cards, empty-search reset, and more accessible book details modal.
+- Reading Room: make the collection cards, access notice, and guest route clear and responsive. A dedicated visual refresh and working search/category filters have been implemented.
 - Reader Account: stack the account panel, improve input sizing and bookshelf card wrapping, and keep guest access visible.
 - Main reader: provide a phone-friendly contents strip, compact book header, comfortable reading typography, and usable previous/next controls.
 - Legacy book detail and reader pages: prevent clipped menus, columns, chapter controls, and long text.
@@ -74,3 +74,12 @@
 The mobile navigation layer now provides a fixed five-destination quick bar for Home, Books, Read, Account and Author. The home page retains its existing hamburger menu; the Reading Room and primary book reader receive collapsible menus with Escape-key and outside-click dismissal. The layer leaves the chapter navigation inside the Life in Numbers reader intact.
 
 See `MOBILE-REVAMP-QA.md` for the automated checks and the remaining physical-device test matrix.
+
+
+## Latest implementation pass
+
+The homepage now has a clearer top-level navigation, a more polished feature area, improved book cards, a reset action for empty searches, and improved keyboard behaviour in the book-detail dialog. The author-profile action now correctly opens the author page.
+
+The Digital Reading Room now has a refined guest-access notice, improved collection cards, its own search field, category filters and a clear-filter action. Existing book covers and titles were preserved. Outdated links to the old `#books` anchor were corrected to the homepage's actual `#library` anchor.
+
+See `MOBILE-REVAMP-QA.md` for the updated verification notes and physical-device test matrix.
