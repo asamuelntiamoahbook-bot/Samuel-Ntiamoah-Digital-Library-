@@ -1,0 +1,31 @@
+/* Account and reader finishing pass */
+.reader-account-page{}
+@media(max-width:820px){
+ body:has(.shell){padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ body:has(.shell) .top{height:auto;min-height:64px;padding:10px 15px;gap:10px}
+ body:has(.shell) .top>a:last-child{max-width:42%;text-align:right;line-height:1.35}
+ body:has(.shell) .shell{width:min(100% - 24px,540px);margin:22px auto 30px;gap:18px}
+ body:has(.shell) .intro h1{font-size:clamp(32px,9vw,46px)}
+ body:has(.shell) .panel{padding:clamp(18px,5vw,25px);border-radius:17px}
+ body:has(.shell) input{min-height:48px;font-size:16px}
+ body:has(.shell) .tab,body:has(.shell) .secondary,body:has(.shell) .primary{min-height:46px}
+ body:has(.shell) .ownedBookTop{align-items:flex-start}
+ body:has(.shell) .statusPill{font-size:9px}
+ body:has(.shell) .ownedBook a{display:flex;justify-content:center;min-height:42px;font-size:12px}
+}
+@media(max-width:520px){
+ body:has(.layout) .topinner{width:calc(100% - 22px)}
+ body:has(.layout) .layout{width:calc(100% - 20px);margin:12px auto 24px;gap:12px}
+ body:has(.layout) .sidebar,body:has(.layout) .readerPanel{border-radius:15px}
+ body:has(.layout) .sidebar{padding:14px}
+ body:has(.layout) .chapterList{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(138px,44vw);grid-template-columns:none;grid-template-rows:1fr;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px 1px 8px}
+ body:has(.layout) .chapterBtn{scroll-snap-align:start;min-height:62px}
+ body:has(.layout) .bookHead{align-items:center}
+ body:has(.layout) .bookHead h1{font-size:20px}
+ body:has(.layout) .toolbar{gap:7px}
+ body:has(.layout) .toolBtn{min-height:42px;padding:9px 11px}
+ body:has(.layout) .readerNav{display:grid;grid-template-columns:1fr 1fr}
+ body:has(.layout) .navBtn{min-height:46px}
+ body:has(.layout) .readingText{font-size:var(--read-size);line-height:1.85;padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){body:has(.layout) .chapterList{scroll-behavior:auto}}
