@@ -101,7 +101,7 @@
         <div class="readingMeta"><span id="progressLabel">Preview 1 of 11</span><div class="progressTrack"><div class="progressFill" id="progressFill"></div></div></div>
       </div>
 
-      <div class="notice" id="accessNotice" aria-live="polite"><strong>Preview edition:</strong> This page shows selected extracts and chapter guides. Sign in to check whether full-book access has been assigned to your reader account. The full manuscript remains in private storage and is only loaded after the access check succeeds. This page does not collect payments.</div>
+      <div class="notice" id="accessNotice" aria-live="polite"><strong>Free guest preview:</strong> You can read the available extracts and chapter guides without signing in. Signing in is optional and gives you a personal bookshelf, saved progress and access to full titles assigned to your account. The full manuscript remains protected in private storage. This page does not collect payments.</div>
 
       <div class="toolbar" aria-label="Reading tools">
         <button class="toolBtn" id="smallerText" type="button" aria-label="Decrease text size">A−</button>
@@ -211,7 +211,7 @@
         accessNotice.appendChild(document.createTextNode(message+" "));
         const link=document.createElement("a");
         link.href="reader-account.html";
-        link.textContent="Sign in or create a reader account";
+        link.textContent="Sign in for extra reader features";
         link.style.color="#e8c995";
         accessNotice.appendChild(link);
         accessNotice.appendChild(document.createTextNode("."));
@@ -275,7 +275,7 @@
         // and entitlement. This also handles access revocation and account switching.
         resetToPublicPreview();
         if(!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
-          showSignInNotice("This preview is available now. The account service has not yet been connected by the site owner.");
+          showSignInNotice("You're welcome to keep reading this public preview without an account. Sign-in is optional.");
           return;
         }
         supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
