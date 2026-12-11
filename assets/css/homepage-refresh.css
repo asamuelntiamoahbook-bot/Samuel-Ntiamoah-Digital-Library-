@@ -125,3 +125,8 @@
 @media(prefers-reduced-motion:reduce){
   .featureBook,.bookCard,.saveBtn,.chip,.topbar .navlinks a{transition:none!important}
 }
+
+.navAccount{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid #b99af744;border-radius:10px;background:#b99af718;color:#eadfff;font-size:12px;font-weight:700;white-space:nowrap}
+.navAccount:hover{background:#b99af729;border-color:#c9afff}
+.light .navAccount{color:#523d72;background:#b99af71c;border-color:#b99af755}
+@media(max-width:820px){.navAccount{display:none}}
