@@ -24,6 +24,8 @@ footer{text-align:center;padding:30px 15px;font: .85rem Arial,sans-serif}a{color
 @media(max-width:650px){.layout{grid-template-columns:1fr}nav{max-height:340px;overflow:auto}}
 </style>
 <link rel="stylesheet" href="assets/css/mobile-refresh.css">
+
+<link rel="stylesheet" href="assets/css/navigation-ui.css">
 </head>
 <body>
 <header><h1>LIFE IN NUMBERS</h1><p>Reader Preview · Samuel Ntiamoah</p></header>
@@ -61,4 +63,6 @@ function show(index){current=Math.max(0,Math.min(sections.length-1,index));const
 sections.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.title;b.addEventListener("click",()=>show(i));list.appendChild(b)});
 document.getElementById("previous").addEventListener("click",()=>show(current-1));document.getElementById("next").addEventListener("click",()=>show(current+1));
 const saved=Number(localStorage.getItem("lifeInNumbersPreviewSection"));show(Number.isInteger(saved)&&saved>=0&&saved<sections.length?saved:0);
-</script></body></html>
+</script>
+<script src="assets/js/mobile-navigation.js" defer></script>
+</body></html>
