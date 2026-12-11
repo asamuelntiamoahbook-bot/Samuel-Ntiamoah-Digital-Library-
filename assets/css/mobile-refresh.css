@@ -99,7 +99,7 @@
   }
 
   header + nav,
-  body > nav {
+  body > nav:not(.sn-mobile-nav) {
     display: flex;
     align-items: center;
     justify-content: center;
