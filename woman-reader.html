@@ -30,6 +30,8 @@ footer{text-align:center;padding:22px;font: .85rem Arial,sans-serif;color:var(--
 </style>
 
 <link rel="stylesheet" href="assets/css/mobile-refresh.css">
+
+<link rel="stylesheet" href="assets/css/navigation-ui.css">
 </head>
 <body>
 <header><div class="eyebrow">Samuel Ntiamoah Digital Reading Room</div><h1>THE WOMAN OF YOU</h1><p>Reader interface preview · By Samuel Ntiamoah</p></header>
@@ -78,5 +80,7 @@ document.getElementById("next").onclick=()=>{index=Math.min(sections.length-1,in
 document.getElementById("bookmark").onclick=()=>{bookmark=bookmark===String(index)?"":String(index);localStorage.setItem("woman_reader_bookmark",bookmark);render();status.textContent=bookmark?"Bookmark saved in this browser.":"Bookmark cleared."};
 render();
 </script>
+
+<script src="assets/js/mobile-navigation.js" defer></script>
 </body>
 </html>
