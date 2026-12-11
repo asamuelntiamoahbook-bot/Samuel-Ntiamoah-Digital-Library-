@@ -33,6 +33,7 @@
     navItems.forEach(item => {
       const a = document.createElement("a");
       a.className = "sn-mobile-nav__item";
+      a.dataset.navId = item.id;
       a.href = item.href;
       a.innerHTML = icon(item.icon) + '<span></span>';
       a.querySelector("span").textContent = item.label;
@@ -45,6 +46,18 @@
 
     document.body.appendChild(nav);
     document.body.classList.add("has-sn-mobile-nav");
+  }
+
+  function syncActiveNavigation() {
+    const nav = document.querySelector(".sn-mobile-nav");
+    if (!nav) return;
+    const active = currentSection();
+    nav.querySelectorAll("[data-nav-id]").forEach(link => {
+      const isActive = link.dataset.navId === active;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
   }
 
   function closeMenu(nav, button) {
@@ -116,6 +129,8 @@
   function init() {
     enhanceTopNavigation();
     addBottomNavigation();
+    syncActiveNavigation();
+    window.addEventListener("hashchange", syncActiveNavigation);
   }
 
   if (document.readyState === "loading") {
