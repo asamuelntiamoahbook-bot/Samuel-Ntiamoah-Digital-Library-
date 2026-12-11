@@ -1,6 +1,6 @@
 # Samuel Ntiamoah Digital Library — Mobile Revamp Plan
 
-**Status:** Shared mobile styling is implemented and attached to all 16 HTML pages; GitHub Pages deployment and final device QA are pending.  
+**Status:** Shared mobile styling is implemented and attached to all 16 HTML pages. Repository checks passed and GitHub Pages deployment succeeded. Real-device visual QA remains.  
 **Principle:** Mobile-first without changing original book-cover artwork, exact book titles, manuscript content, or the established author identity.
 
 ## Goals
@@ -59,5 +59,9 @@
 - A shared stylesheet was added at `assets/css/mobile-refresh.css` and linked from all 16 HTML pages.
 - The shared rules cover responsive layouts, navigation wrapping, phone-friendly reader contents, touch targets, readable form inputs, focus states, and reduced-motion preferences.
 - Guest access copy has been clarified on the library, Reading Room, account page, and main reader: public previews are available without an account; account features and assigned full-book access require sign-in.
-- Repository checks confirmed that every HTML page links to the shared stylesheet. GitHub Pages deployment is pending; final device-level checks remain.
+- Repository checks confirmed all 16 HTML pages link to the shared stylesheet, all have viewport metadata, and internal local page/asset references are valid.
+- CSS structure check passed.
+- GitHub Pages build and deployment succeeded (workflow run 48822283719).
+- A QA record and manual phone-width test matrix were added in `MOBILE-REVAMP-QA.md`.
+- Real-device visual/touch QA remains; screenshots from a phone at narrow widths will help identify any remaining clipping or spacing issues.
 - Browser/device testing cannot be fully simulated from the GitHub file editor alone; a final live check on physical phones remains part of acceptance.
