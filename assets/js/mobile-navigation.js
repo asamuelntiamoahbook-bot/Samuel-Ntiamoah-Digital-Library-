@@ -17,7 +17,9 @@
 
   function currentSection() {
     if (path === "index.html" || path === "") {
-      return window.location.hash === "#library" || window.location.hash === "#saved" ? "books" : "home";
+      if (window.location.hash === "#library" || window.location.hash === "#saved") return "books";
+      if (window.location.hash === "#author") return "author";
+      return "home";
     }
     const item = navItems.find(entry => entry.paths.includes(path));
     return item ? item.id : "";
