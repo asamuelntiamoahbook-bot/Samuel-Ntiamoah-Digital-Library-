@@ -1,0 +1,61 @@
+# Samuel Ntiamoah Digital Library — Mobile Revamp Plan
+
+**Status:** Phase 1 foundation implemented; remaining validation is in progress.  
+**Principle:** Mobile-first without changing original book-cover artwork, exact book titles, manuscript content, or the established author identity.
+
+## Goals
+
+1. Make the library comfortable to use on common Android and iPhone screen widths, including narrow phones.
+2. Remove horizontal page overflow, clipped controls, tiny tap targets, cramped text, and layouts that become difficult to navigate on touch screens.
+3. Make browsing and reading available as a guest. Signing in is optional and adds account features and assigned full-book access.
+4. Keep desktop/tablet layouts usable while improving responsive behaviour.
+5. Preserve private manuscript protection. Guest mode must never bypass entitlements or expose files from the private Supabase bucket.
+
+## Work plan
+
+### Phase 1 — Shared mobile foundation
+- Introduce one shared responsive stylesheet loaded after each page's existing styles.
+- Standardise touch target sizing, form-control text sizing, focus visibility, safe image sizing, page gutters, mobile headings, and reduced-motion behaviour.
+- Stack legacy two-column sections where needed and keep cards, buttons, and navigation within the viewport.
+- Retain each page's existing visual identity and original book artwork.
+
+### Phase 2 — Core journeys
+- Home/library: keep search, category filters, saved-book controls, book details, and the mobile navigation usable.
+- Reading Room: make the collection cards, access notice, and guest route clear and responsive.
+- Reader Account: stack the account panel, improve input sizing and bookshelf card wrapping, and keep guest access visible.
+- Main reader: provide a phone-friendly contents strip, compact book header, comfortable reading typography, and usable previous/next controls.
+- Legacy book detail and reader pages: prevent clipped menus, columns, chapter controls, and long text.
+
+### Phase 3 — Functional and security checks
+- Verify all internal page links and cover-image paths.
+- Check that all pages load the shared stylesheet.
+- Inspect JavaScript-sensitive areas (mobile menu, search/filtering, reader navigation, account session, and access checks) after the CSS update.
+- Confirm public guest previews still show only public sample material.
+- Confirm the full manuscript remains accessible only to signed-in accounts with an active entitlement.
+- Check deployment status and test the published pages at phone widths.
+
+## Acceptance checklist
+
+- No page-wide horizontal scrolling at 320, 360, 390, or 430 CSS pixels.
+- Primary navigation and actions have touch-friendly hit areas.
+- Reader text remains legible and does not overflow its paper panel.
+- Chapter navigation is usable on small screens.
+- Account forms do not trigger mobile browser zoom when focused.
+- All six original cover files and exact titles remain unchanged.
+- Guest visitors can browse and read public previews without sign-in.
+- Sign-in remains optional and does not by itself unlock paid or unassigned books.
+- Private storage and row-level security remain in force.
+
+## Explicit non-goals for this pass
+
+- No cover redesigns or title edits.
+- No publishing private manuscripts to GitHub Pages.
+- No payment automation or checkout activation.
+- No automatic free grant of every full book to newly registered accounts.
+- No claim of full-book access for manuscripts that have not yet been uploaded and tested.
+
+## Current implementation notes
+
+- A shared stylesheet was added at `assets/css/mobile-refresh.css`.
+- The next step is to attach it to every HTML page, then perform repository-level link and deployment checks.
+- Browser/device testing cannot be fully simulated from the GitHub file editor alone; a final live check on physical phones remains part of acceptance.
