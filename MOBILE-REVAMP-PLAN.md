@@ -1,6 +1,6 @@
 # Samuel Ntiamoah Digital Library — Mobile Revamp Plan
 
-**Status:** Shared mobile styling is implemented and attached to all 16 HTML pages. Repository checks passed and GitHub Pages deployment succeeded. Real-device visual QA remains.  
+**Status:** Shared responsive styling, a five-item mobile navigation bar, and collapsible mobile menus have been implemented across all 16 HTML pages. Repository checks have passed. Latest deployment and physical-device visual QA are being confirmed.  
 **Principle:** Mobile-first without changing original book-cover artwork, exact book titles, manuscript content, or the established author identity.
 
 ## Goals
@@ -57,11 +57,20 @@
 ## Current implementation notes
 
 - A shared stylesheet was added at `assets/css/mobile-refresh.css` and linked from all 16 HTML pages.
+- A dedicated navigation layer was added at `assets/css/navigation-ui.css` and `assets/js/mobile-navigation.js`.
+- Mobile visitors now receive persistent Home, Books, Read, Account and Author navigation; the Reading Room and primary reader also have collapsible menus.
 - The shared rules cover responsive layouts, navigation wrapping, phone-friendly reader contents, touch targets, readable form inputs, focus states, and reduced-motion preferences.
 - Guest access copy has been clarified on the library, Reading Room, account page, and main reader: public previews are available without an account; account features and assigned full-book access require sign-in.
 - Repository checks confirmed all 16 HTML pages link to the shared stylesheet, all have viewport metadata, and internal local page/asset references are valid.
 - CSS structure check passed.
-- GitHub Pages build and deployment succeeded (workflow run 48822283719).
+- The earlier responsive styling deployment succeeded (workflow run 48822283719); the new navigation layer was committed afterwards and requires its own deployment confirmation.
 - A QA record and manual phone-width test matrix were added in `MOBILE-REVAMP-QA.md`.
 - Real-device visual/touch QA remains; screenshots from a phone at narrow widths will help identify any remaining clipping or spacing issues.
 - Browser/device testing cannot be fully simulated from the GitHub file editor alone; a final live check on physical phones remains part of acceptance.
+
+
+## Navigation and interface refinement
+
+The mobile navigation layer now provides a fixed five-destination quick bar for Home, Books, Read, Account and Author. The home page retains its existing hamburger menu; the Reading Room and primary book reader receive collapsible menus with Escape-key and outside-click dismissal. The layer leaves the chapter navigation inside the Life in Numbers reader intact.
+
+See `MOBILE-REVAMP-QA.md` for the automated checks and the remaining physical-device test matrix.
